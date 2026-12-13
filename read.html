@@ -75,7 +75,7 @@ function rich(text) {
   return "<p>" + html + "</p>";
 }
 function escapeHtml(s) {
-  return s.replace(/[&<>]/g, ch => ({"&":"&","<":"<",">":">"}[ch]));
+  return s.replace(/[&<>]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
 }
 
 fetch("ch/" + bookId + "-" + chapterN + ".json")
