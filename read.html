@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read — Between Two Thrones</title>
+<meta name="description" content="Read Between Two Thrones by Dale Snelson. Book I, the final edition, and Book II, the rewrite in progress.">
+<link rel="canonical" href="https://betweentwothrones.com/read.html">
+<meta name="theme-color" content="#0d0b08">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230d0b08'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b08;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.7;background:var(--bg);color:var(--parchment)}
+a{color:var(--gold-light)}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 22px;background:rgba(13,11,8,.96);border-bottom:1px solid var(--line)}
+.brand{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;color:var(--gold);text-decoration:none}
+.progress{margin-left:auto;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--dim)}
+button, .chapbtn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--parchment);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer}
+.bar{height:3px;background:#3d3426}
+.bar > div{height:100%;background:var(--gold)}
+main{max-width:40rem;margin:0 auto;padding:40px 22px 80px}
+.kicker{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em}
+.kicker.b2{color:var(--purple)}
+.kicker.b1{color:var(--gold)}
+.part{margin-top:18px;font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+h1{font-family:Cinzel,serif;font-weight:600;font-size:34px;line-height:1.2;margin-top:10px}
+.ch-label{display:block;font-family:"EB Garamond",serif;font-style:italic;font-size:20px;color:var(--dim);margin-bottom:6px}
+.reading{margin-top:28px}
+.reading p{margin:0 0 1.05em}
+.reading p:first-of-type::first-letter{font-family:Cinzel,serif;float:left;font-size:52px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
+.reading.b2 p:first-of-type::first-letter{color:var(--purple)}
+.scene{text-align:center;color:var(--gold);letter-spacing:.4em;margin:8px 0 22px;font-size:12px}
+nav.turn{display:grid;gap:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+@media(min-width:700px){nav.turn{grid-template-columns:1fr 1fr}}
+nav.turn a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border:1px solid var(--line);text-decoration:none;color:var(--parchment)}
+nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.endnote{border:1px solid var(--line);padding:12px 14px;color:var(--dim)}
+#drawer{position:fixed;inset:0;background:rgba(13,11,8,.97);overflow:auto;padding:18px 22px 40px}
+#drawer[hidden]{display:none}
+#drawer ol{list-style:none;max-width:40rem;margin:16px auto}
+#drawer a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px;text-decoration:none;color:var(--parchment)}
+#drawer a.on{background:var(--raise);color:var(--gold-light)}
+#drawer .n{font-family:Cinzel,serif;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">BETWEEN TWO THRONES</a>
+  <span class="progress" id="progress"></span>
+  <button type="button" id="open" aria-expanded="false">CHAPTERS</button>
+</header>
+<div class="bar" aria-hidden="true"><div id="meter"></div></div>
+<div id="drawer" hidden>
+  <button type="button" id="close">CLOSE</button>
+  <ol id="list"></ol>
+</div>
+<main id="page"><p>Opening the chapter…</p></main>
+<script>
+const page = document.getElementById("page");
+const params = new URLSearchParams(location.search);
+let bookId = params.get("b") === "2" ? "2" : "1";
+let chapterN = Number(params.get("c") || "1");
+
+function rich(text) {
+  if (/^(\*\s*){3}$/.test(text)) return '<div class="scene" aria-hidden="true">◆</div>';
+  const html = text.split(/(\*[^*\n]+\*)/g).map(part => {
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return "<em>" + escapeHtml(part.slice(1, -1)) + "</em>";
+    return escapeHtml(part);
+  }).join("");
+  return "<p>" + html + "</p>";
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>]/g, ch => ({"&":"&","<":"<",">":">"}[ch]));
+}
+
+fetch("books.json")
+  .then(r => r.json())
+  .then(books => {
+    const book = books[bookId];
+    if (!book.chapters.some(c => c.n === chapterN)) chapterN = book.chapters[0].n;
+    render(books);
+  })
+  .catch(() => { page.textContent = "The chapter could not be opened. Return home and try again."; });
+
+function render(books) {
+  const book = books[bookId];
+  const index = book.chapters.findIndex(c => c.n === chapterN);
+  const chapter = book.chapters[index];
+  const prev = book.chapters[index - 1];
+  const next = book.chapters[index + 1];
+  document.title = chapter.title + " — " + book.title;
+  document.getElementById("progress").textContent = (index + 1) + " / " + book.chapters.length;
+  document.getElementById("meter").style.width = (((index + 1) / book.chapters.length) * 100) + "%";
+  try { localStorage.setItem("btt-place", JSON.stringify({b: bookId, c: chapterN})); } catch (e) {}
+  const accent = bookId === "2" ? "b2" : "b1";
+  page.innerHTML =
+    '<p class="kicker ' + accent + '">' + book.numeral + " · " + book.status + "</p>" +
+    (chapter.part ? '<p class="part">' + escapeHtml(chapter.part) + "</p>" : "") +
+    "<h1><span class=\"ch-label\">Chapter " + chapter.n + "</span>" + escapeHtml(chapter.title) + "</h1>" +
+    '<div class="reading ' + accent + '">' + chapter.paragraphs.map(rich).join("") + "</div>" +
+    '<nav class="turn" aria-label="Chapter">' +
+      (prev ? '<a href="read.html?b=' + bookId + "&c=" + prev.n + '"><span>PREVIOUS</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
+      (next ? '<a href="read.html?b=' + bookId + "&c=" + next.n + '"><span>NEXT</span>' + escapeHtml(next.title) + "</a>"
+            : '<p class="endnote">' + (bookId === "2" ? "The next chapter is still being written." : "End of the book.") + "</p>") +
+    "</nav>";
+  const list = document.getElementById("list");
+  list.innerHTML = book.chapters.map(c =>
+    '<li><a class="' + (c.n === chapterN ? "on" : "") + '" href="read.html?b=' + bookId + "&c=" + c.n + '"><span class="n">' + c.n + "</span><span>" + escapeHtml(c.title) + "</span></a></li>"
+  ).join("");
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("open").onclick = () => {
+  document.getElementById("drawer").hidden = false;
+  document.getElementById("open").setAttribute("aria-expanded", "true");
+};
+document.getElementById("close").onclick = () => {
+  document.getElementById("drawer").hidden = true;
+  document.getElementById("open").setAttribute("aria-expanded", "false");
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("close").click();
+});
+</script>
+</body>
+</html>
