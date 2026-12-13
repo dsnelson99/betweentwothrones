@@ -78,39 +78,34 @@ function escapeHtml(s) {
   return s.replace(/[&<>]/g, ch => ({"&":"&","<":"<",">":">"}[ch]));
 }
 
-fetch("books.json")
-  .then(r => r.json())
-  .then(books => {
-    const book = books[bookId];
-    if (!book.chapters.some(c => c.n === chapterN)) chapterN = book.chapters[0].n;
-    render(books);
-  })
+fetch("ch/" + bookId + "-" + chapterN + ".json")
+  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+  .then(data => render(data))
   .catch(() => { page.textContent = "The chapter could not be opened. Return home and try again."; });
 
-function render(books) {
-  const book = books[bookId];
-  const index = book.chapters.findIndex(c => c.n === chapterN);
-  const chapter = book.chapters[index];
-  const prev = book.chapters[index - 1];
-  const next = book.chapters[index + 1];
-  document.title = chapter.title + " — " + book.title;
-  document.getElementById("progress").textContent = (index + 1) + " / " + book.chapters.length;
-  document.getElementById("meter").style.width = (((index + 1) / book.chapters.length) * 100) + "%";
-  try { localStorage.setItem("btt-place", JSON.stringify({b: bookId, c: chapterN})); } catch (e) {}
-  const accent = bookId === "2" ? "b2" : "b1";
+function render(data) {
+  const chapter = data.chapter;
+  const index = data.toc.findIndex(c => c.n === chapter.n);
+  const prev = data.toc[index - 1];
+  const next = data.toc[index + 1];
+  document.title = chapter.title + " — " + data.title;
+  document.getElementById("progress").textContent = (index + 1) + " / " + data.count;
+  document.getElementById("meter").style.width = (((index + 1) / data.count) * 100) + "%";
+  try { localStorage.setItem("btt-place", JSON.stringify({b: data.book, c: chapter.n})); } catch (e) {}
+  const accent = data.book === "2" ? "b2" : "b1";
   page.innerHTML =
-    '<p class="kicker ' + accent + '">' + book.numeral + " · " + book.status + "</p>" +
+    '<p class="kicker ' + accent + '">' + data.numeral + " · " + data.status + "</p>" +
     (chapter.part ? '<p class="part">' + escapeHtml(chapter.part) + "</p>" : "") +
     "<h1><span class=\"ch-label\">Chapter " + chapter.n + "</span>" + escapeHtml(chapter.title) + "</h1>" +
     '<div class="reading ' + accent + '">' + chapter.paragraphs.map(rich).join("") + "</div>" +
     '<nav class="turn" aria-label="Chapter">' +
-      (prev ? '<a href="read.html?b=' + bookId + "&c=" + prev.n + '"><span>PREVIOUS</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
-      (next ? '<a href="read.html?b=' + bookId + "&c=" + next.n + '"><span>NEXT</span>' + escapeHtml(next.title) + "</a>"
-            : '<p class="endnote">' + (bookId === "2" ? "The next chapter is still being written." : "End of the book.") + "</p>") +
+      (prev ? '<a href="read.html?b=' + data.book + "&c=" + prev.n + '"><span>PREVIOUS</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
+      (next ? '<a href="read.html?b=' + data.book + "&c=" + next.n + '"><span>NEXT</span>' + escapeHtml(next.title) + "</a>"
+            : '<p class="endnote">' + (data.book === "2" ? "The next chapter is still being written." : "End of the book.") + "</p>") +
     "</nav>";
   const list = document.getElementById("list");
-  list.innerHTML = book.chapters.map(c =>
-    '<li><a class="' + (c.n === chapterN ? "on" : "") + '" href="read.html?b=' + bookId + "&c=" + c.n + '"><span class="n">' + c.n + "</span><span>" + escapeHtml(c.title) + "</span></a></li>"
+  list.innerHTML = data.toc.map(c =>
+    '<li><a class="' + (c.n === chapter.n ? "on" : "") + '" href="read.html?b=' + data.book + "&c=" + c.n + '"><span class="n">' + c.n + "</span><span>" + escapeHtml(c.title) + "</span></a></li>"
   ).join("");
   window.scrollTo(0, 0);
 }
