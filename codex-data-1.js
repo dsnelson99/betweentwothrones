@@ -5,6 +5,7 @@ var FAC={
   adversary:{label:'ADVERSARY',stripe:'#e07a72',card:'card-adversary',name:'#f3c2bc',tagBg:'rgba(224,122,114,.14)',tagC:'#f3c2bc',tagB:'rgba(224,122,114,.45)'},
   human:{label:'HUMAN',stripe:'#e0c57a',card:'card-human',name:'#f4ead8',tagBg:'rgba(224,197,122,.1)',tagC:'#f0e2c4',tagB:'rgba(224,197,122,.4)'},
 };
+const f=id=>FAC[id]||FAC.human;
 var ERAS=[
   {
     "id": "before-words",
