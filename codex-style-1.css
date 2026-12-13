@@ -1,0 +1,76 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;min-height:100vh;background:#0d0b08;overflow-x:hidden}
+:root{--gold:#c9a84c;--gold-light:#e8c96a;--gold-dim:#7a6130;--parchment:#c4b48a;--parchment-dim:#8a7a5a}
+body{font-family:'EB Garamond',Georgia,serif;background:#0d0b08;color:var(--parchment)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0a0805}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+.header{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--gold-dim);background:rgba(18,14,8,.98);position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.crown-box{width:42px;height:42px;border:1.5px solid var(--gold);border-radius:5px;display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.08);flex-shrink:0}
+.h-title{font-family:'Cinzel Decorative',serif;font-size:15px;letter-spacing:.15em;color:var(--gold);text-shadow:0 0 16px rgba(201,168,76,.4)}
+.h-sub{font-size:11px;letter-spacing:.1em;color:var(--gold-dim);margin-top:3px}
+.h-back{margin-left:auto;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;color:var(--parchment-dim);text-decoration:none;padding:9px 18px;border:.5px solid var(--gold-dim);border-radius:1px;transition:all .2s;flex-shrink:0}
+.h-back:hover{color:var(--gold);border-color:var(--gold)}
+.nav{display:flex;border-bottom:1px solid var(--gold-dim);background:rgba(12,9,5,.98);padding:0 28px;overflow-x:auto}
+.tab{padding:13px 22px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;color:var(--parchment);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;transition:all .25s;white-space:nowrap}
+.tab:hover{color:var(--gold-light)}.tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.view{display:none}.view.active{display:block}
+.main{padding:32px 28px;max-width:1100px;margin:0 auto}
+.rule{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.26em;color:var(--gold-dim)}
+.rule::before,.rule::after{content:'';flex:1;height:.5px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
+.rule::after{background:linear-gradient(270deg,transparent,var(--gold-dim))}
+.lamb-entry{position:relative;width:100%;margin-bottom:44px;padding:36px 44px;background:radial-gradient(ellipse 80% 100% at 50% 0%,rgba(201,168,76,.14) 0%,rgba(201,168,76,.03) 60%,transparent 100%),linear-gradient(180deg,#1e1a0a 0%,#0f0d06 100%);border:.5px solid var(--gold);border-radius:3px;cursor:pointer;box-shadow:0 0 50px rgba(201,168,76,.18),inset 0 0 36px rgba(0,0,0,.5);transition:box-shadow .4s,transform .3s;text-align:center;overflow:hidden}
+.lamb-entry:hover{box-shadow:0 0 80px rgba(201,168,76,.28);transform:translateY(-2px)}
+.lamb-entry::before{content:'';position:absolute;inset:8px;border:.5px solid rgba(201,168,76,.25);border-radius:1px;pointer-events:none}
+.lamb-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(201,168,76,.05) 0deg,transparent 3deg,transparent 10deg);opacity:.65;pointer-events:none}
+.lamb-above{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.38em;color:var(--gold-dim);margin-bottom:14px}
+.lamb-name{font-family:'Cinzel Decorative',serif;font-size:clamp(24px,4.5vw,48px);color:var(--gold);text-shadow:0 0 36px rgba(201,168,76,.65);margin-bottom:9px}
+.lamb-epithet{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--parchment-dim);margin-bottom:16px}
+.lamb-div{width:70px;height:.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 16px}
+.lamb-quote{font-style:italic;font-size:15px;color:var(--parchment);line-height:1.7;max-width:520px;margin:0 auto 20px;opacity:.9}
+.lamb-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border:1px solid var(--gold-dim);background:rgba(201,168,76,.06);color:var(--gold);font-family:'Cinzel',serif;font-size:8px;letter-spacing:.22em;cursor:pointer;border-radius:2px;transition:all .25s}
+.lamb-btn:hover{background:rgba(201,168,76,.14);border-color:var(--gold)}
+.narrators{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:44px}
+@media(max-width:580px){.narrators{grid-template-columns:1fr}}
+.nc{position:relative;padding:26px 28px;border-radius:3px;cursor:pointer;transition:transform .28s;overflow:hidden}
+.nc:hover{transform:translateY(-3px)}
+.nc::before{content:'';position:absolute;inset:7px;border:.5px solid rgba(201,168,76,.16);border-radius:1px;pointer-events:none;z-index:1}
+.nc-z{background:linear-gradient(135deg,#1e1a0e,#171309,#1a1609);border:1.5px solid var(--gold-dim);box-shadow:0 0 28px rgba(201,168,76,.09)}
+.nc-z:hover{box-shadow:0 0 46px rgba(201,168,76,.18)}
+.nc-s{background:linear-gradient(135deg,#16121e,#100d18,#131020);border:1.5px solid #5a3a8a;box-shadow:0 0 28px rgba(120,80,200,.09)}
+.nc-s:hover{box-shadow:0 0 46px rgba(120,80,200,.18)}
+.filter-bar{margin-bottom:32px;padding:18px 22px;background:rgba(10,8,4,.6);border:.5px solid rgba(201,168,76,.14);border-radius:3px}
+.filter-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.filter-row:last-child{margin-bottom:0}
+.filter-label{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.24em;color:var(--gold-dim);min-width:48px;flex-shrink:0}
+.filter-btn{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.13em;padding:4px 10px;border-radius:1px;cursor:pointer;transition:all .2s;border:.5px solid transparent;background:rgba(255,255,255,.04);color:var(--parchment-dim)}
+.filter-btn:hover{color:var(--parchment)}.filter-btn.af{color:#0d0b08;font-weight:600}
+.filter-clear{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.13em;padding:4px 10px;border:.5px solid rgba(201,168,76,.18);color:var(--gold-dim);background:none;cursor:pointer;border-radius:1px;transition:all .2s;margin-left:auto}
+.filter-clear:hover{color:var(--gold)}.fdiv{height:.5px;background:linear-gradient(90deg,rgba(201,168,76,.09),transparent);margin:10px 0}
+.era-section{margin-bottom:44px}.era-section.hidden{display:none}
+.era-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.era-name-h{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.22em;flex-shrink:0}
+.era-date-h{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.13em;color:var(--parchment-dim);font-style:italic;flex-shrink:0}
+.era-line-h{flex:1;height:.5px}
+.era-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}
+.char-card{position:relative;border-radius:3px;cursor:pointer;transition:transform .25s;overflow:hidden}
+.char-card:hover{transform:translateY(-2px)}.char-card.hidden{display:none}
+.card-angel{background:linear-gradient(135deg,#1c180a,#141009,#1a1508);border:.8px solid rgba(201,168,76,.32)}
+.card-angel:hover{box-shadow:0 0 24px rgba(201,168,76,.12);border-color:rgba(201,168,76,.52)}
+.card-fallen{background:linear-gradient(135deg,#14101c,#0f0c17,#131020);border:.8px solid rgba(120,80,200,.28)}
+.card-fallen:hover{box-shadow:0 0 24px rgba(120,80,200,.09)}
+.card-adversary{background:linear-gradient(135deg,#140c0c,#100808,#180e0e);border:.8px solid rgba(160,48,48,.32)}
+.card-adversary:hover{box-shadow:0 0 24px rgba(160,48,48,.09)}
+.card-human{background:linear-gradient(135deg,#1a1510,#120f0a,#161209);border:.8px solid rgba(122,97,48,.22)}
+.card-human:hover{box-shadow:0 0 18px rgba(122,97,48,.07)}
+.card-sheen{position:absolute;inset:0;pointer-events:none}
+.card-angel .card-sheen{background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,transparent 50%)}
+.card-fallen .card-sheen{background:linear-gradient(135deg,rgba(120,80,200,.05) 0%,transparent 50%)}
+.card-adversary .card-sheen{background:linear-gradient(135deg,rgba(160,48,48,.05) 0%,transparent 50%)}
+.card-human .card-sheen{background:linear-gradient(160deg,rgba(180,150,90,.04) 0%,transparent 60%)}
+.card-stripe{height:3px;width:100%;position:relative;z-index:2}
+.card-body{padding:15px 16px 14px;position:relative;z-index:2}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.card-badge{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.14em;padding:2px 6px;border-radius:1px}
+.card-books{display:flex;gap:3px}
+.card-book{font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:.1em;color:var(--parchment-dim);padding:2px 5px;border:.5px solid rgba(201,168,76,.1);border-radius:1px}
+.card-name{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.05em;margin-bottom:4px}
+.card-role{font-size:11px;line-height:1.5;color:var(--parchment-dim);margin-bottom:6px}
