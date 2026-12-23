@@ -20,7 +20,7 @@ var LORE=[
   {
     "type": "PLACE",
     "title": "The Plain of Shinar",
-    "desc": "Where all the earth gathered and built. Bricks baking dark and even, one tongue, one will. The tower stood unfinished. The rainbow held faint above — unstrung, patient.",
+    "desc": "Where the clans gathered and built. Bricks baking dark and even, one tongue, one will. The Lord came down, confused their speech, and scattered them. The half-built tower was left standing. SCRIPTURE · Genesis 11:1–9.",
     "era": "age-of-scattering"
   },
   {
@@ -104,5 +104,26 @@ var LORE=[
     "desc": "On Hermon they could no longer lift their eyes to heaven, so they lifted them to a man. “Write for us. Ask Him for us. We cannot.” Enoch wrote, carried the words to the waters of Dan, and returned with the answer: the petition would not be granted. TRADITION · 1 Enoch 13–14. SPECULATION · the book’s telling of the errand.",
     "era": "age-of-blood",
     "source": "TRADITION · 1 Enoch 13–14."
+  },
+  {
+    "type": "EVENT",
+    "title": "The Oath of Division",
+    "desc": "Noah divides the earth among his sons and binds them by oath. They answer, “So be it, so be it,” for themselves and their sons. A curse is spoken on anyone who seizes a portion that did not fall to him. TRADITION · Jubilees 9:14–15.",
+    "era": "age-of-scattering",
+    "source": "TRADITION · Jubilees 8:10–9:15."
+  },
+  {
+    "type": "PLACE",
+    "title": "Nippur",
+    "desc": "A city of Shinar whose hymns rise to Enlil. Samyaza hears them and knows the mask. HISTORY · Enlil’s temple at Nippur was the Ekur. The book uses the hymns as an echo, not as a claim that Enlil is Samyaza by name.",
+    "era": "age-of-scattering",
+    "source": "HISTORY · Nippur and the Ekur. SPECULATION · the book’s recognition scene."
+  },
+  {
+    "type": "PLACE",
+    "title": "Uruk",
+    "desc": "The city Scripture calls Erech, named among the beginnings of Nimrod’s kingdom. Later songs praise a king of Uruk as two-thirds a god. The book keeps that unnamed king separate from Nimrod. SCRIPTURE · Genesis 10:10. HISTORY · Uruk, and the Epic of Gilgamesh.",
+    "era": "age-of-scattering",
+    "source": "SCRIPTURE · Genesis 10:10. HISTORY · Uruk; Gilgamesh, Tablet I."
   }
 ];

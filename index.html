@@ -67,10 +67,15 @@ body{
   position:fixed;top:0;left:0;right:0;z-index:200;
   padding:0 28px;height:64px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:rgba(10,8,5,0);border-bottom:1px solid transparent;
+  background:rgba(11,10,14,0);border-bottom:1px solid transparent;
   transition:background .4s,border-color .4s;
 }
-#nav.scrolled{background:rgba(10,8,5,.96);border-bottom-color:var(--line)}
+#nav.scrolled{
+  background:rgba(11,10,14,.96);
+  border-bottom-color:rgba(224,197,122,.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
 .nav-logo{
   font-family:"Cinzel Decorative",serif;font-size:13px;letter-spacing:.12em;
   color:var(--gold);text-decoration:none;text-shadow:0 0 20px rgba(228,197,110,.35);
@@ -178,7 +183,7 @@ body{
 }
 .ways a:hover{border-color:var(--gold);color:var(--gold-light)}
 
-section{padding:88px 24px}
+section{padding:88px 24px;scroll-margin-top:72px}
 .section-inner{max-width:1080px;margin:0 auto}
 .section-rule{display:flex;align-items:center;gap:16px;margin-bottom:14px}
 .section-rule-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
@@ -342,6 +347,20 @@ section{padding:88px 24px}
 .mail-status[data-state="pending"]{color:var(--parchment);background:rgba(228,197,110,.08);border-color:var(--line)}
 .mail-note,.mail-legal{font-size:16px;line-height:1.65;color:var(--parchment-dim);margin-top:14px}
 .mail-note a,.mail-legal a{color:var(--gold-light)}
+#book2{background:linear-gradient(180deg,#0d0b08,#120e18 50%,#0d0b08)}
+.book2-status{
+  display:inline-flex;align-items:center;min-height:36px;margin:8px 0 18px;
+  padding:6px 12px;border:1px solid rgba(176,157,224,.5);
+  font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:var(--purple);
+}
+.chapter-guide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.chapter-card{
+  padding:18px 18px 16px;background:#14110c;border:1px solid rgba(176,157,224,.35);border-radius:4px;
+}
+.chapter-num{font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;color:var(--purple);margin-bottom:6px}
+.chapter-title{font-family:Cinzel,serif;font-size:20px;color:#d7c8f4;margin-bottom:8px;line-height:1.3;font-weight:600}
+.chapter-blurb{font-size:17px;line-height:1.7;color:var(--parchment-dim)}
+.book2-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .mail-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;text-align:left}
 .tier{padding:16px;border-radius:3px;border:1px solid var(--line);background:rgba(228,197,110,.05)}
 .tier-name{font-family:Cinzel,serif;font-size:14px;letter-spacing:.08em;color:var(--gold-light);margin-bottom:6px}
@@ -365,7 +384,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   .nav-logo{font-size:11px;letter-spacing:.08em}
 }
 @media (max-width:700px){
-  .books-grid,.about-grid,.mail-tiers{grid-template-columns:1fr}
+  .books-grid,.about-grid,.mail-tiers,.chapter-guide{grid-template-columns:1fr}
   .hero{min-height:auto;padding-top:92px;padding-bottom:36px}
   .hero-scroll{position:static;transform:none;margin-top:28px}
   .hero-ctas .btn-primary,.hero-ctas .btn-secondary{width:100%}
@@ -389,7 +408,9 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   <a href="#hero" class="nav-logo">BETWEEN TWO THRONES</a>
   <ul class="nav-links">
     <li><a href="#books">THE BOOKS</a></li>
-    <li><a href="#codex">THE CODEX</a></li>
+    <li><a href="#book2">BOOK II</a></li>
+    <li><a href="codex.html">THE CODEX</a></li>
+    <li><a href="sources.html">SOURCES</a></li>
     <li><a href="#music">THE MUSIC</a></li>
     <li><a href="#about">DALE SNELSON</a></li>
     <li><a href="#community">JOIN</a></li>
@@ -402,7 +423,9 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
 </nav>
 <div class="nav-drawer" id="nav-drawer" hidden>
   <a href="#books">THE BOOKS</a>
-  <a href="#codex">THE CODEX</a>
+  <a href="#book2">BOOK II</a>
+  <a href="codex.html">THE CODEX</a>
+  <a href="sources.html">SOURCES</a>
   <a href="#music">THE MUSIC</a>
   <a href="#about">DALE SNELSON</a>
   <a href="#community">JOIN</a>
@@ -437,6 +460,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
       <a href="read.html?b=1&c=1">Read Book I here</a>
       <a href="https://www.youtube.com/playlist?list=PL-OrlERUG8NzEIa40UjS3u5Mdp9CZ3XBF" target="_blank" rel="noopener noreferrer">Watch the chapters</a>
       <a href="codex.html">Enter the Codex</a>
+      <a href="sources.html">Research and sources</a>
       <a href="https://dalesnelson.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
     </nav>
   </div>
@@ -492,17 +516,86 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
           <h3 class="book-title" style="color:#d7c8f4">The Bow and the Whirlwind</h3>
           <p class="book-subtitle">FROM THE RECEDING WATERS TO THE TURNING OF JOB'S CAPTIVITY</p>
           <div class="book-div" style="background:linear-gradient(90deg,#b09de0,transparent)"></div>
-          <p class="book-desc">The mud of receding waters. Nations scatter from Babel's shadow. A blameless man in Uz rises before dawn to guard what he loves. The hedge falls. Four messengers. The whirlwind speaks — not reasons, but majesty. And on the horizon, a man with no children yet hears: Go.</p>
+          <p class="book-desc">The mud of receding waters. A vineyard, a curse, and an oath that divides the earth. Brick rises on the plain of Shinar. The tongues break, and the nations scatter. Later the whirlwind will speak, and a man with no children yet will hear: Go.</p>
           <blockquote class="book-quote" style="border-left-color:#b09de0">"I had heard of You by the hearing of the ear — but now my eye sees You."</blockquote>
           <div class="book-links">
             <a href="read.html?b=2&c=1" class="book-link" style="background:rgba(176,157,224,.1);border:1px solid rgba(176,157,224,.45);color:var(--purple)">
               READ IT HERE
             </a>
-            <span class="book-link" style="background:rgba(120,80,200,.08);border:1px solid rgba(176,157,224,.35);color:var(--purple)">REWRITE IN PROGRESS · 7 CHAPTERS</span>
+            <a href="#book2" class="book-link" style="background:rgba(176,157,224,.1);border:1px solid rgba(176,157,224,.45);color:var(--purple)">
+              CHAPTER GUIDE
+            </a>
+            <span class="book-link" style="background:rgba(120,80,200,.08);border:1px solid rgba(176,157,224,.35);color:var(--purple)">IN PROGRESS · WORKING TITLE</span>
             <span class="book-link" style="background:rgba(120,80,200,.08);border:1px solid rgba(176,157,224,.35);color:var(--purple)">VIDEO CHAPTERS COMING SOON</span>
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="book2">
+  <div class="section-inner">
+    <div class="section-rule"><span class="section-eyebrow">BOOK TWO · IN PROGRESS</span><div class="section-rule-line"></div></div>
+    <h2 class="section-title">The Bow and the Whirlwind</h2>
+    <p class="book2-status">WORKING TITLE · TEN LOCKED CHAPTERS</p>
+    <p class="section-lead">After the Flood, the world begins again in mud and mercy. Noah’s household plants, divides, and swears. On the plain of Shinar a city rises in brick. Then the tongues break, and the nations go out under the sky. This guide names the ten locked chapters so far. It does not print the unpublished draft.</p>
+    <div class="chapter-guide">
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 1</p>
+        <h3 class="chapter-title">The Pleasing Aroma</h3>
+        <p class="chapter-blurb">The waters draw back from a washed mountain. Noah builds an altar, and a bow stands in the cloud with no arrow on the string.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 2</p>
+        <h3 class="chapter-title">The Vineyard</h3>
+        <p class="chapter-blurb">Noah plants a vineyard, and joy turns to shame in a tent. The family begins to split, and Canaan starts to walk his own way.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 3</p>
+        <h3 class="chapter-title">The Tenth Part</h3>
+        <p class="chapter-blurb">Noah divides the earth by lot and binds his sons with an oath. Hungry spirits trouble the grandchildren, and the old man prays.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 4</p>
+        <h3 class="chapter-title">Writing on the Rock</h3>
+        <p class="chapter-blurb">A son of Arphaxad finds writing cut into stone, older than living memory. Some ruins have been buried on purpose.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 5</p>
+        <h3 class="chapter-title">The Plates in the Plain</h3>
+        <p class="chapter-blurb">The clans settle on the plain of Shinar. Ham digs where he once hid something before the waters, and a young hunter is watching.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 6</p>
+        <h3 class="chapter-title">Kingship Lowered from Heaven</h3>
+        <p class="chapter-blurb">Nimrod, son of Cush, begins to be a mighty one in the earth. The beasts bow, and the people make him king.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 7</p>
+        <h3 class="chapter-title">Brick for Stone</h3>
+        <p class="chapter-blurb">On the plain they set brick for stone. They mean to make a name and not be scattered. A man falls, and the work goes on.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 8</p>
+        <h3 class="chapter-title">The Night the Tongues Broke</h3>
+        <p class="chapter-blurb">The one speech of the earth breaks. Households still understand one another, and neighbors do not. At dawn the half-built tower stands silent.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 9</p>
+        <h3 class="chapter-title">The Allotted Nations</h3>
+        <p class="chapter-blurb">The people scatter. Peleg walks out of the hills with his household. Each nation goes to its own place, and Canaan turns west.</p>
+      </article>
+      <article class="chapter-card">
+        <p class="chapter-num">CHAPTER 10</p>
+        <h3 class="chapter-title">Two-Thirds God</h3>
+        <p class="chapter-blurb">In Shinar a king is praised as two-thirds a god. Nimrod, still the mighty hunter, meets masked raiders from the east. The two are not the same man.</p>
+      </article>
+    </div>
+    <div class="book2-links">
+      <a href="read.html?b=2&c=1" class="btn-secondary">READ CHAPTERS 1–7</a>
+      <a href="codex.html" class="btn-secondary">OPEN THE CODEX</a>
+      <a href="sources.html" class="btn-primary">CHECK THE SOURCES</a>
     </div>
   </div>
 </section>
@@ -514,7 +607,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
     <p class="section-lead">An interactive companion to the series — explore every character, era, and artifact from the world of Between Two Thrones.</p>
     <div class="codex-gateway">
       <div class="codex-name">THE ETERNAL RECORDS</div>
-      <p class="codex-sub">CODEX V1.1 — BOOK I FINAL EDITION · BOOK II</p>
+      <p class="codex-sub">CODEX V1.2 — BOOK I FINAL EDITION · BOOK II IN PROGRESS</p>
       <div class="codex-features">
         <span class="codex-feat">THE RELATION WEB</span>
         <span class="codex-feat">ANGELIC RECORDS</span>
@@ -522,7 +615,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
         <span class="codex-feat">ANCIENT LORE</span>
       </div>
       <a href="codex.html" class="btn-primary">ENTER THE CODEX</a>
-      <p class="codex-note">Records are marked Scripture, Tradition, or Speculation. Book II lists only Chapters 1–7 and grows as the book is written.</p>
+      <p class="codex-note">Records are marked Scripture, Tradition, or Speculation. Book II people now cover the locked chapters through the scattering. Later names are marked as an upcoming arc. <a href="sources.html" style="color:var(--gold-light)">See the research and sources</a>.</p>
     </div>
   </div>
 </section>
@@ -592,7 +685,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
           </div>
           <div class="v-body">
             <h3 class="v-title" style="color:var(--purple)">The Bow and the Whirlwind — Chapters</h3>
-            <p class="v-desc">In production. Read the new chapters here while you wait.</p>
+            <p class="v-desc">In production. Chapters 1–7 can be read here while the book is still being written.</p>
           </div>
         </div>
       </div>
@@ -687,6 +780,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
     <a href="https://x.com/dsnelson99" target="_blank" rel="noopener noreferrer">X @dsnelson99</a>
     <a href="https://open.spotify.com/artist/3xp3WxQovTofmroPFNtrgK" target="_blank" rel="noopener noreferrer">Spotify</a>
     <a href="codex.html">The Codex</a>
+    <a href="sources.html">Research and sources</a>
   </nav>
   <div class="footer-logo">BETWEEN TWO THRONES</div>
   <p class="footer-sub">© DALE SNELSON · ALL RIGHTS RESERVED · THE ETERNAL RECORDS</p>
@@ -697,9 +791,13 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   var nav = document.getElementById("nav");
   var hamburger = document.getElementById("hamburger");
   var drawer = document.getElementById("nav-drawer");
-  window.addEventListener("scroll", function () {
+  function syncNav() {
     nav.classList.toggle("scrolled", window.scrollY > 40);
-  }, {passive: true});
+  }
+  syncNav();
+  window.addEventListener("scroll", syncNav, {passive: true});
+  window.addEventListener("hashchange", syncNav);
+  window.addEventListener("load", syncNav);
 
   function setDrawer(open) {
     hamburger.classList.toggle("open", open);
