@@ -67,10 +67,15 @@ body{
   position:fixed;top:0;left:0;right:0;z-index:200;
   padding:0 28px;height:64px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
-  background:rgba(10,8,5,0);border-bottom:1px solid transparent;
+  background:rgba(11,10,14,0);border-bottom:1px solid transparent;
   transition:background .4s,border-color .4s;
 }
-#nav.scrolled{background:rgba(10,8,5,.96);border-bottom-color:var(--line)}
+#nav.scrolled{
+  background:rgba(11,10,14,.96);
+  border-bottom-color:rgba(224,197,122,.45);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
 .nav-logo{
   font-family:"Cinzel Decorative",serif;font-size:13px;letter-spacing:.12em;
   color:var(--gold);text-decoration:none;text-shadow:0 0 20px rgba(228,197,110,.35);
@@ -786,9 +791,13 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   var nav = document.getElementById("nav");
   var hamburger = document.getElementById("hamburger");
   var drawer = document.getElementById("nav-drawer");
-  window.addEventListener("scroll", function () {
+  function syncNav() {
     nav.classList.toggle("scrolled", window.scrollY > 40);
-  }, {passive: true});
+  }
+  syncNav();
+  window.addEventListener("scroll", syncNav, {passive: true});
+  window.addEventListener("hashchange", syncNav);
+  window.addEventListener("load", syncNav);
 
   function setDrawer(open) {
     hamburger.classList.toggle("open", open);
