@@ -31,7 +31,7 @@ function filterLore(eraId,btn){
 var animId=null,tick=0,hovered=null,cachedW=0,cachedH=0,cachedPos={};
 var view={scale:1,x:0,y:0};
 var running=false;
-var LOGICAL_W=1400,LOGICAL_H=980;
+var LOGICAL_W=1680,LOGICAL_H=1180;
 function getPos(W,H){
   const cx=W/2,cy=H/2;
   const sx=W/1400,sy=H/800;
@@ -60,7 +60,20 @@ function getPos(W,H){
     'ohyah':{x:cx+540*s,y:cy-280*s},
     'hahyah':{x:cx+590*s,y:cy-30*s},
     'mahway':{x:cx+250*s,y:cy+30*s},
-    'enoch':{x:cx-50*s,y:cy-220*s}
+    'enoch':{x:cx-50*s,y:cy-220*s},
+    'cush':{x:cx-40*s,y:cy-400*s},
+    'mizraim':{x:cx-520*s,y:cy+40*s},
+    'put':{x:cx-500*s,y:cy+160*s},
+    'asshur':{x:cx-560*s,y:cy-250*s},
+    'arphaxad':{x:cx-620*s,y:cy-80*s},
+    'kainan':{x:cx-700*s,y:cy-180*s},
+    'eber':{x:cx-640*s,y:cy+40*s},
+    'peleg':{x:cx-700*s,y:cy+150*s},
+    'joktan':{x:cx-560*s,y:cy+180*s},
+    'mastema':{x:cx+360*s,y:cy+180*s},
+    'terah':{x:cx-200*s,y:cy+360*s},
+    'abram':{x:cx-40*s,y:cy+400*s},
+    'melchizedek':{x:cx+140*s,y:cy+340*s}
   };
 }
 function cssBox(){

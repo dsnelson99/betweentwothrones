@@ -39,8 +39,8 @@ C.push({
     "BOOK I",
     "BOOK II"
   ],
-  "chapter": "Book I, Ch.1",
-  "body": "The narrator and deep resonance. Zeruel carries the weight of trust across every age — mercy narrows then widens, beauty hides inside the breaking, the plan is worth the scars. He walked wing-to-wing with Samyaza before the first Word was spoken. He loosened Samyaza’s chain — not mercy, not restoration, just enough to let him walk until the Lamb comes.",
+  "chapter": "Book I, Ch.1; Book II, Ch.1–10",
+  "body": "The narrator and deep resonance. Zeruel carries the weight of trust across every age — mercy narrows then widens, beauty hides inside the breaking, the plan is worth the scars. He walked wing-to-wing with Samyaza before the first Word was spoken. He loosened Samyaza’s chain — not mercy, not restoration, just enough to let him walk until the Lamb comes. In Book II that chain is fastened to his own wrist. He walks the nations after the waters, watches the lots, the tower, and the scattering, and keeps seeing God’s hand when the map of the world is redrawn.",
   "connections": [
     {
       "to": "samyaza",
@@ -74,8 +74,8 @@ C.push({
     "BOOK I",
     "BOOK II"
   ],
-  "chapter": "Book I, Ch.1",
-  "body": "The brighter voice — fierce and gentle in the same instant, eyes like dawn over still water. His sorrow began as love before love had a name. The first crack came when he brushed a chord into Jubal’s hands. One gift. Then the oath on Hermon. Then two hundred descended into flesh. In Book II his protective love presses ever closer to presumption.",
+  "chapter": "Book I, Ch.1; Book II, Ch.1–10",
+  "body": "The brighter voice — fierce and gentle in the same instant, eyes like dawn over still water. His sorrow began as love before love had a name. The first crack came when he brushed a chord into Jubal’s hands. One gift. Then the oath on Hermon. Then two hundred descended into flesh. In Book II he is no longer held in the deep. The other end of the chain is fastened to Zeruel’s wrist. Humans cannot see him. He can see everything, and he can argue. His protective love presses closer to presumption as the old teachings return in new hands.",
   "connections": [
     {
       "to": "zeruel",

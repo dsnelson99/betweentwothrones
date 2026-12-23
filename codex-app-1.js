@@ -1,15 +1,27 @@
-var activeEra=null,activeFac=null;
+var activeEra=null,activeFac=null,activeBook=null,activeQuery='';
 var lastFocus=null;
 var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
+function bookMatch(books){
+  if(!activeBook)return true;
+  const list=books||[];
+  if(activeBook==='BOOK I')return list.indexOf('BOOK I')!==-1||list.indexOf('ALL BOOKS')!==-1;
+  if(activeBook==='BOOK II')return list.indexOf('BOOK II')!==-1||list.indexOf('ALL BOOKS')!==-1;
+  return true;
+}
+function queryMatch(card){
+  if(!activeQuery)return true;
+  return (card.dataset.search||'').indexOf(activeQuery)!==-1;
+}
 function applyFilters(){
   document.querySelectorAll('.era-section').forEach(sec=>{
     const eraMatch=!activeEra||sec.dataset.era===activeEra;
     let any=false;
     sec.querySelectorAll('.char-card').forEach(card=>{
-      const show=eraMatch&&(!activeFac||card.dataset.faction===activeFac);
+      const books=(card.dataset.books||'').split('|');
+      const show=eraMatch&&(!activeFac||card.dataset.faction===activeFac)&&bookMatch(books)&&queryMatch(card);
       card.classList.toggle('hidden',!show);
       card.hidden=!show;
       if(show)any=true;
@@ -46,9 +58,20 @@ function setFacFilter(id,btn){
   paintFilter(document.querySelectorAll('.filter-btn[data-ftype="fac"]'),btn,!!activeFac);
   applyFilters();
 }
+function setBookFilter(id,btn){
+  activeBook=activeBook===id?null:id;
+  paintFilter(document.querySelectorAll('.filter-btn[data-ftype="book"]'),btn,!!activeBook);
+  applyFilters();
+}
+function setSearch(value){
+  activeQuery=String(value||'').trim().toLowerCase();
+  applyFilters();
+}
 function clearFilters(){
-  activeEra=null;activeFac=null;
+  activeEra=null;activeFac=null;activeBook=null;activeQuery='';
   paintFilter(document.querySelectorAll('.filter-btn'),null,false);
+  const search=document.getElementById('codex-search');
+  if(search)search.value='';
   applyFilters();
 }
 
@@ -103,7 +126,8 @@ function closeMBG(e){if(e.target===document.getElementById('mbg'))closeModal();}
 
 function cardButton(c){
   const fv=f(c.faction);
-  return '<button type="button" class="char-card '+fv.card+'" data-faction="'+esc(c.faction)+'" data-open="'+esc(c.id)+'">'+
+  const search=[c.name,c.role,c.epithet,c.chapter,(c.books||[]).join(' ')].join(' ').toLowerCase();
+  return '<button type="button" class="char-card '+fv.card+'" data-faction="'+esc(c.faction)+'" data-books="'+esc((c.books||[]).join('|'))+'" data-search="'+esc(search)+'" data-open="'+esc(c.id)+'">'+
     '<span class="card-sheen"></span><span class="card-stripe" style="background:'+fv.stripe+'"></span>'+
     '<span class="card-body"><span class="card-top"><span class="card-badge" style="background:'+fv.tagBg+';color:'+fv.tagC+';border:1px solid '+fv.tagB+'">'+esc(fv.label)+'</span><span class="card-books">'+(c.books||[]).map(b=>'<span class="card-book">'+esc(b)+'</span>').join('')+'</span></span>'+
     '<span class="card-name" style="color:'+fv.name+'">'+esc(c.name)+'</span>'+
@@ -120,7 +144,7 @@ function renderRecords(){
   html+=narCard(z,'nc-z','#e4c56e','rgba(228,197,110,.1)','#f6e2a8');
   html+=narCard(s,'nc-s','#c4b0e8','rgba(176,157,224,.12)','#e4d8fa');
   html+='</div>';
-  html+='<div class="filter-bar"><div class="filter-row"><span class="filter-label">ERA</span>'+ERAS.map(e=>'<button type="button" class="filter-btn" data-ftype="era" aria-pressed="false" onclick="setEraFilter(\''+e.id+'\',this)">'+esc(e.name.replace('THE ',''))+'</button>').join('')+'<button type="button" class="filter-clear" onclick="clearFilters()">CLEAR</button></div><div class="fdiv"></div><div class="filter-row"><span class="filter-label">FACTION</span>'+Object.entries(FAC).filter(([k])=>k!=='eternal').map(([k,v])=>'<button type="button" class="filter-btn" data-ftype="fac" aria-pressed="false" onclick="setFacFilter(\''+k+'\',this)">'+esc(v.label)+'</button>').join('')+'</div></div>';
+  html+='<div class="filter-bar"><div class="filter-row"><label class="filter-label" for="codex-search">SEARCH</label><input id="codex-search" class="codex-search" type="search" placeholder="Find a name" autocomplete="off" oninput="setSearch(this.value)"></div><div class="fdiv"></div><div class="filter-row"><span class="filter-label">BOOK</span><button type="button" class="filter-btn" data-ftype="book" aria-pressed="false" onclick="setBookFilter(\'BOOK I\',this)">BOOK I</button><button type="button" class="filter-btn" data-ftype="book" aria-pressed="false" onclick="setBookFilter(\'BOOK II\',this)">BOOK II</button><button type="button" class="filter-clear" onclick="clearFilters()">CLEAR</button></div><div class="fdiv"></div><div class="filter-row"><span class="filter-label">ERA</span>'+ERAS.map(e=>'<button type="button" class="filter-btn" data-ftype="era" aria-pressed="false" onclick="setEraFilter(\''+e.id+'\',this)">'+esc(e.name.replace('THE ',''))+'</button>').join('')+'</div><div class="fdiv"></div><div class="filter-row"><span class="filter-label">FACTION</span>'+Object.entries(FAC).filter(([k])=>k!=='eternal').map(([k,v])=>'<button type="button" class="filter-btn" data-ftype="fac" aria-pressed="false" onclick="setFacFilter(\''+k+'\',this)">'+esc(v.label)+'</button>').join('')+'</div></div>';
   html+='<p class="empty-state" id="empty-state" hidden>No records match. <button type="button" class="filter-clear" onclick="clearFilters()">Clear filters</button></p>';
   ERAS.forEach(era=>{
     const chars=C.filter(c=>c.era===era.id&&c.id!=='zeruel'&&c.id!=='samyaza'&&c.id!=='the-lamb');

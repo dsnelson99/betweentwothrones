@@ -41,6 +41,15 @@ button.conn-item{font:inherit;color:inherit;width:100%;background:none;border:0;
 .web-index-list{display:flex;flex-wrap:wrap;gap:8px}
 .web-index-list button{min-height:44px;padding:8px 12px;font-family:Cinzel,serif;font-size:14px;letter-spacing:.03em;color:var(--parchment);background:rgba(255,255,255,.04);border:1px solid rgba(224,197,122,.45);cursor:pointer}
 .web-index-list button:hover{border-color:var(--gold);color:var(--gold-light)}
+.codex-search{
+  flex:1;min-width:180px;min-height:44px;padding:8px 12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--gold-dim);border-radius:2px;
+  color:var(--parchment);font-family:"EB Garamond",Georgia,serif;font-size:18px;
+}
+.codex-search::placeholder{color:#cbbda3}
+.codex-search:focus{border-color:var(--gold);outline:none}
+.h-links{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.h-links .h-back{margin-left:0}
 .plain-record{margin:0 auto 28px;max-width:760px}
 .plain-record h2{font-family:Cinzel,serif;font-size:22px;color:var(--gold-light);margin:22px 0 6px}
 .plain-record p{font-size:17px;line-height:1.7;margin-bottom:8px}

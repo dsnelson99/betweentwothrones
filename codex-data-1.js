@@ -109,22 +109,27 @@ var ERAS=[
     "name": "THE AGE OF SCATTERING",
     "date": "Undated — post-flood",
     "color": "#7a8a4a",
-    "desc": "After the waters, the sons of Noah go out from the ark. A vineyard. A curse. Then brick for stone on the plain. The scattering is not yet told.",
+    "desc": "After the waters, the sons of Noah go out from the ark. A vineyard. A curse. An oath that divides the earth. Then brick for stone on the plain, and the night the tongues break.",
     "events": [
       {
         "name": "Ham’s Gaze",
         "quote": "“Echoes that should have perished now brush the righteous, turning gift to fracture.”",
-        "desc": "Noah uncovered in his tent. A whisper from before the waters brushing the rim of the moment."
+        "desc": "Noah uncovered in his tent. Shem and Japheth cover him. The curse falls on Canaan, not on Ham."
       },
       {
         "name": "The Table of Nations",
-        "quote": "“Seventy nations. Symbol of fullness — of totality. Yet fullness without unity.”",
-        "desc": "Three sons, and the households beginning to divide. The full table is not yet told."
+        "quote": "“So be it, so be it.”",
+        "desc": "Noah divides the earth by lot among his sons and binds them with an oath. Canaan looks west toward Shem’s land. SCRIPTURE · Genesis 10. TRADITION · Jubilees 8:10–9:15."
       },
       {
         "name": "The Tower of Babel",
-        "quote": "“Let us build us a city and a tower, whose top may reach unto heaven.”",
-        "desc": "Brick for stone, begun on the plain so a people can make a name. The scattering is not yet told."
+        "quote": "“Come, let us build ourselves a city and a tower with its top in the heavens.”",
+        "desc": "Brick for stone on the plain. They mean to make a name and not be scattered. Nimrod leads the work. SCRIPTURE · Genesis 11:1–4."
+      },
+      {
+        "name": "The Scattering",
+        "quote": "“Come, let us go down and confuse their language.”",
+        "desc": "The one tongue breaks. The builders leave off, and the nations go out. In Peleg’s days the earth is divided. SCRIPTURE · Genesis 10:25; 11:5–9. TRADITION · Augustine, City of God 16.5."
       }
     ]
   }
