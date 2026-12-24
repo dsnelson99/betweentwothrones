@@ -2,11 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Read — Between Two Thrones</title>
 <meta name="description" content="Read Between Two Thrones by Dale Snelson. Book I, the final edition, and Book II, the rewrite in progress.">
 <link rel="canonical" href="https://betweentwothrones.com/read.html">
 <meta name="theme-color" content="#0d0b08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Two Thrones">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230d0b08'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +31,7 @@ button, .chapbtn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;co
 .bar{height:3px;background:#3d3426}
 .bar > div{height:100%;background:var(--gold)}
 main{max-width:40rem;margin:0 auto;padding:40px 22px 80px}
+body.has-player main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 .kicker{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em}
 .kicker.b2{color:var(--purple)}
 .kicker.b1{color:var(--gold)}
@@ -34,6 +42,13 @@ h1{font-family:Cinzel,serif;font-weight:600;font-size:34px;line-height:1.2;margi
 .reading p{margin:0 0 1.05em}
 .reading p:first-of-type::first-letter{font-family:Cinzel,serif;float:left;font-size:52px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
 .reading.b2 p:first-of-type::first-letter{color:var(--purple)}
+.reading.wrapped p:first-of-type::first-letter{font-family:inherit;float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
+.reading .drop{font-family:Cinzel,serif;float:left;font-size:52px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
+.reading.b2 .drop{color:var(--purple)}
+.reading .w{border-radius:3px;padding:0 .04em}
+.reading.hl .w{cursor:pointer}
+.reading.hl .w.on{background:rgba(228,197,110,.28);color:var(--gold-light);box-shadow:0 0 0 1px rgba(228,197,110,.18)}
+.reading.hl.b2 .w.on{background:rgba(196,176,232,.28);color:#efe6ff;box-shadow:0 0 0 1px rgba(196,176,232,.2)}
 .scene{text-align:center;color:var(--gold);letter-spacing:.4em;margin:8px 0 22px;font-size:12px}
 nav.turn{display:grid;gap:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
 @media(min-width:700px){nav.turn{grid-template-columns:1fr 1fr}}
@@ -46,6 +61,20 @@ nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;col
 #drawer a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px;text-decoration:none;color:var(--parchment)}
 #drawer a.on{background:var(--raise);color:var(--gold-light)}
 #drawer .n{font-family:Cinzel,serif;font-size:12px;color:var(--dim)}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(13,11,8,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#player[hidden]{display:none}
+.player-row{display:flex;align-items:center;gap:10px;max-width:40rem;margin:0 auto}
+.player-row + .player-row{margin-top:8px}
+#play{min-width:52px;padding:0 12px;border-color:var(--gold);color:var(--gold-light)}
+#time{font-family:Cinzel,serif;font-size:11px;letter-spacing:.08em;color:var(--dim);min-width:5.6rem;text-align:right}
+#seek{flex:1;accent-color:var(--gold);height:28px;cursor:pointer}
+#speed,#hl{min-width:52px;padding:0 10px}
+#hl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-light)}
+#player-title{flex:1;font-family:Cinzel,serif;font-size:11px;letter-spacing:.12em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){
+  #time{min-width:4.8rem;font-size:10px}
+  #player-title{display:none}
+}
 </style>
 </head>
 <body>
@@ -60,11 +89,50 @@ nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;col
   <ol id="list"></ol>
 </div>
 <main id="page"><p>Opening the chapter…</p></main>
+<div id="player" hidden>
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <div class="player-row">
+    <button type="button" id="play" aria-label="Play">PLAY</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Playback position">
+    <span id="time">0:00 / 0:00</span>
+  </div>
+  <div class="player-row">
+    <span id="player-title"></span>
+    <button type="button" id="speed" aria-label="Playback speed">1x</button>
+    <button type="button" id="hl" aria-pressed="true" hidden>READ</button>
+  </div>
+</div>
+<script src="pwa.js"></script>
 <script>
 const page = document.getElementById("page");
 const params = new URLSearchParams(location.search);
 const hasBook = params.has("b");
 const hasChapter = params.has("c");
+const SPEEDS = [0.9, 1, 1.25, 1.5];
+const playerEl = document.getElementById("player");
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const seekEl = document.getElementById("seek");
+const timeEl = document.getElementById("time");
+const speedBtn = document.getElementById("speed");
+const hlBtn = document.getElementById("hl");
+const playerTitle = document.getElementById("player-title");
+
+let currentBook = "1";
+let currentChapter = 1;
+let currentMeta = null;
+let timings = null;
+let wordEls = [];
+let activeWord = -1;
+let highlightOn = true;
+let speedIndex = 1;
+let seeking = false;
+let userScrollUntil = 0;
+let rafId = 0;
+let lastSaved = 0;
+let positionReady = false;
+let firstWordPending = false;
+let userTouchedPlayback = false;
 
 function readSavedPlace() {
   try {
@@ -87,13 +155,39 @@ if (!Number.isInteger(chapterN) || chapterN < 1) chapterN = saved ? saved.c : 1;
 if (!Number.isInteger(chapterN) || chapterN < 1) chapterN = 1;
 const resumed = Boolean(saved);
 
-function rich(text) {
+function audioKey(book, chapter) {
+  return String(book) + "-" + String(chapter);
+}
+function audioSrc(book, chapter) {
+  return "audio/" + audioKey(book, chapter) + ".mp3";
+}
+function timingsSrc(book, chapter) {
+  return "audio/" + audioKey(book, chapter) + ".timings.json";
+}
+
+function rich(text, wrap) {
   if (/^(\*\s*){3}$/.test(text)) return '<div class="scene" aria-hidden="true">◆</div>';
   const html = text.split(/(\*[^*\n]+\*)/g).map(part => {
-    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return "<em>" + escapeHtml(part.slice(1, -1)) + "</em>";
-    return escapeHtml(part);
+    const italic = part.startsWith("*") && part.endsWith("*") && part.length > 2;
+    const inner = italic ? part.slice(1, -1) : part;
+    const body = wrap ? wrapWords(inner) : escapeHtml(inner);
+    return italic ? "<em>" + body + "</em>" : body;
   }).join("");
   return "<p>" + html + "</p>";
+}
+let wrapIndex = 0;
+function wrapWords(text) {
+  return text.split(/(\s+)/).map(tok => {
+    if (!tok) return "";
+    if (/^\s+$/.test(tok)) return tok;
+    const i = wrapIndex++;
+    let inner = escapeHtml(tok);
+    if (firstWordPending) {
+      firstWordPending = false;
+      inner = '<span class="drop">' + escapeHtml(tok.charAt(0)) + "</span>" + escapeHtml(tok.slice(1));
+    }
+    return '<span class="w" data-i="' + i + '">' + inner + "</span>";
+  }).join("");
 }
 function escapeHtml(s) {
   return s.replace(/[&<>]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
@@ -124,11 +218,15 @@ function render(data) {
   document.getElementById("meter").style.width = (((index + 1) / data.count) * 100) + "%";
   try { localStorage.setItem("btt-place", JSON.stringify({b: data.book, c: chapter.n})); } catch (e) {}
   const accent = data.book === "2" ? "b2" : "b1";
+  currentBook = String(data.book);
+  currentChapter = chapter.n;
+  currentMeta = data;
+  wrapIndex = 0;
   page.innerHTML =
     '<p class="kicker ' + accent + '">' + data.numeral + " · " + data.status + "</p>" +
     (chapter.part ? '<p class="part">' + escapeHtml(chapter.part) + "</p>" : "") +
     "<h1><span class=\"ch-label\">Chapter " + chapter.n + "</span>" + escapeHtml(chapter.title) + "</h1>" +
-    '<div class="reading ' + accent + '">' + chapter.paragraphs.map(rich).join("") + "</div>" +
+    '<div class="reading ' + accent + '">' + chapter.paragraphs.map(p => rich(p, false)).join("") + "</div>" +
     '<nav class="turn" aria-label="Chapter">' +
       (prev ? '<a href="read.html?b=' + data.book + "&c=" + prev.n + '"><span>PREVIOUS</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
       (next ? '<a href="read.html?b=' + data.book + "&c=" + next.n + '"><span>NEXT</span>' + escapeHtml(next.title) + "</a>"
@@ -139,7 +237,263 @@ function render(data) {
     '<li><a class="' + (c.n === chapter.n ? "on" : "") + '" href="read.html?b=' + data.book + "&c=" + c.n + '"><span class="n">' + c.n + "</span><span>" + escapeHtml(c.title) + "</span></a></li>"
   ).join("");
   window.scrollTo(0, 0);
+  setupAudio(data);
 }
+
+function hidePlayer() {
+  stopHighlightLoop();
+  positionReady = false;
+  userTouchedPlayback = false;
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+  playerEl.hidden = true;
+  document.body.classList.remove("has-player");
+  hlBtn.hidden = true;
+  timings = null;
+  wordEls = [];
+  activeWord = -1;
+  if ("mediaSession" in navigator) {
+    try { navigator.mediaSession.metadata = null; } catch (e) {}
+  }
+}
+
+function setupAudio(data) {
+  hidePlayer();
+  const src = audioSrc(data.book, data.chapter.n);
+  fetch(src, { method: "HEAD" })
+    .then(r => {
+      if (!r.ok) throw new Error("no-audio");
+      audio.src = src;
+      playerTitle.textContent = data.chapter.title;
+      playerEl.hidden = false;
+      document.body.classList.add("has-player");
+      restorePosition();
+      setMediaSession(data);
+      updateTime();
+      return fetch(timingsSrc(data.book, data.chapter.n));
+    })
+    .then(r => (r && r.ok) ? r.json() : null)
+    .then(payload => {
+      if (!payload || !Array.isArray(payload.words) || !payload.words.length) return;
+      timings = payload.words;
+      applyWordWrap(data);
+    })
+    .catch(() => hidePlayer());
+}
+
+function applyWordWrap(data) {
+  const reading = page.querySelector(".reading");
+  if (!reading) return;
+  wrapIndex = 0;
+  firstWordPending = true;
+  const accent = data.book === "2" ? "b2" : "b1";
+  reading.className = "reading wrapped " + accent + (highlightOn ? " hl" : "");
+  reading.innerHTML = data.chapter.paragraphs.map(p => rich(p, true)).join("");
+  wordEls = Array.from(reading.querySelectorAll(".w"));
+  hlBtn.hidden = false;
+  hlBtn.setAttribute("aria-pressed", highlightOn ? "true" : "false");
+  reading.onclick = (e) => {
+    const span = e.target.closest(".w");
+    if (!span || !timings) return;
+    const i = Number(span.getAttribute("data-i"));
+    const word = timings[i];
+    if (!word) return;
+    userTouchedPlayback = true;
+    audio.currentTime = Math.max(0, word.start);
+    savePosition(true);
+    paintHighlight(i, true);
+  };
+}
+
+function setMediaSession(data) {
+  if (!("mediaSession" in navigator)) return;
+  const cover = data.book === "2" ? "book2-cover.jpg" : "book1-cover.jpg";
+  const coverSize = data.book === "2" ? "452x680" : "832x1248";
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: data.chapter.title,
+      artist: "Between Two Thrones",
+      album: data.title,
+      artwork: [
+        { src: cover, sizes: coverSize, type: "image/jpeg" },
+        { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    });
+  } catch (e) {}
+  const bind = (action, handler) => {
+    try { navigator.mediaSession.setActionHandler(action, handler); } catch (e) {}
+  };
+  bind("play", () => { userTouchedPlayback = true; audio.play(); });
+  bind("pause", () => audio.pause());
+  bind("seekbackward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10)); });
+  bind("seekforward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 10)); });
+  bind("seekto", (d) => { if (d && typeof d.seekTime === "number") { userTouchedPlayback = true; audio.currentTime = d.seekTime; } });
+  bind("stop", () => { userTouchedPlayback = true; audio.pause(); audio.currentTime = 0; });
+}
+
+function readPositions() {
+  try {
+    const raw = localStorage.getItem("btt-audio-pos");
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+function savePosition(force) {
+  if (!positionReady || !userTouchedPlayback || !audio.src || !isFinite(audio.currentTime)) return;
+  const now = Date.now();
+  if (!force && now - lastSaved < 800) return;
+  lastSaved = now;
+  try {
+    const map = readPositions();
+    map[audioKey(currentBook, currentChapter)] = Math.round(audio.currentTime * 1000) / 1000;
+    localStorage.setItem("btt-audio-pos", JSON.stringify(map));
+  } catch (e) {}
+}
+function restorePosition() {
+  positionReady = false;
+  const map = readPositions();
+  const t = Number(map[audioKey(currentBook, currentChapter)]);
+  const apply = () => {
+    if (isFinite(t) && t > 0 && !(isFinite(audio.duration) && t >= audio.duration - 0.4)) {
+      try { audio.currentTime = t; } catch (e) {}
+    }
+    positionReady = true;
+    updateTime();
+  };
+  if (audio.readyState >= 1) apply();
+  else audio.addEventListener("loadedmetadata", apply, { once: true });
+}
+
+function formatTime(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  const s = Math.floor(sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + String(r).padStart(2, "0");
+}
+function updateTime() {
+  const dur = isFinite(audio.duration) ? audio.duration : 0;
+  const cur = isFinite(audio.currentTime) ? audio.currentTime : 0;
+  timeEl.textContent = formatTime(cur) + " / " + formatTime(dur);
+  if (!seeking && dur > 0) seekEl.value = String(Math.round((cur / dur) * 1000));
+}
+
+function findWordIndex(t) {
+  if (!timings || !timings.length) return -1;
+  let lo = 0, hi = timings.length - 1, ans = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (timings[mid].start <= t) { ans = mid; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return ans;
+}
+function paintHighlight(index, forceScroll) {
+  if (!highlightOn || !wordEls.length) {
+    if (activeWord >= 0 && wordEls[activeWord]) wordEls[activeWord].classList.remove("on");
+    activeWord = -1;
+    return;
+  }
+  if (index === activeWord && !forceScroll) return;
+  if (activeWord >= 0 && wordEls[activeWord]) wordEls[activeWord].classList.remove("on");
+  activeWord = index;
+  const el = wordEls[index];
+  if (!el) return;
+  el.classList.add("on");
+  if (Date.now() < userScrollUntil && !forceScroll) return;
+  const rect = el.getBoundingClientRect();
+  const topSafe = 72;
+  const bottomSafe = playerEl.hidden ? 24 : playerEl.offsetHeight + 16;
+  if (rect.top < topSafe || rect.bottom > (window.innerHeight - bottomSafe)) {
+    el.scrollIntoView({ block: "center", behavior: forceScroll ? "smooth" : "smooth" });
+  }
+}
+function highlightLoop() {
+  rafId = 0;
+  if (audio.paused || audio.ended) return;
+  paintHighlight(findWordIndex(audio.currentTime), false);
+  updateTime();
+  savePosition(false);
+  rafId = requestAnimationFrame(highlightLoop);
+}
+function startHighlightLoop() {
+  if (!rafId) rafId = requestAnimationFrame(highlightLoop);
+}
+function stopHighlightLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+playBtn.onclick = () => {
+  userTouchedPlayback = true;
+  if (audio.paused) audio.play().catch(() => {});
+  else audio.pause();
+};
+audio.addEventListener("play", () => {
+  playBtn.textContent = "PAUSE";
+  playBtn.setAttribute("aria-label", "Pause");
+  startHighlightLoop();
+  if ("mediaSession" in navigator) {
+    try { navigator.mediaSession.playbackState = "playing"; } catch (e) {}
+  }
+});
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "PLAY";
+  playBtn.setAttribute("aria-label", "Play");
+  stopHighlightLoop();
+  savePosition(true);
+  updateTime();
+  paintHighlight(findWordIndex(audio.currentTime), false);
+  if ("mediaSession" in navigator) {
+    try { navigator.mediaSession.playbackState = "paused"; } catch (e) {}
+  }
+});
+audio.addEventListener("ended", () => {
+  savePosition(true);
+  stopHighlightLoop();
+});
+audio.addEventListener("timeupdate", () => {
+  if (!rafId) {
+    updateTime();
+    paintHighlight(findWordIndex(audio.currentTime), false);
+    savePosition(false);
+  }
+});
+audio.addEventListener("loadedmetadata", updateTime);
+seekEl.addEventListener("pointerdown", () => { seeking = true; userTouchedPlayback = true; });
+seekEl.addEventListener("input", () => {
+  const dur = audio.duration;
+  if (!isFinite(dur) || dur <= 0) return;
+  userTouchedPlayback = true;
+  audio.currentTime = (Number(seekEl.value) / 1000) * dur;
+  updateTime();
+  paintHighlight(findWordIndex(audio.currentTime), true);
+});
+seekEl.addEventListener("pointerup", () => { seeking = false; savePosition(true); });
+seekEl.addEventListener("change", () => { seeking = false; savePosition(true); });
+speedBtn.onclick = () => {
+  speedIndex = (speedIndex + 1) % SPEEDS.length;
+  const rate = SPEEDS[speedIndex];
+  audio.playbackRate = rate;
+  speedBtn.textContent = rate + "x";
+};
+hlBtn.onclick = () => {
+  highlightOn = !highlightOn;
+  hlBtn.setAttribute("aria-pressed", highlightOn ? "true" : "false");
+  const reading = page.querySelector(".reading");
+  if (reading) reading.classList.toggle("hl", highlightOn);
+  paintHighlight(findWordIndex(audio.currentTime), false);
+};
+["wheel", "touchmove", "keydown"].forEach(evt => {
+  window.addEventListener(evt, () => { userScrollUntil = Date.now() + 2800; }, { passive: true });
+});
+window.addEventListener("pagehide", () => savePosition(true));
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) savePosition(true);
+});
 
 document.getElementById("open").onclick = () => {
   document.getElementById("drawer").hidden = false;
