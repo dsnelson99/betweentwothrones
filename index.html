@@ -154,6 +154,17 @@ body{
 }
 .hero-tagline em{color:var(--gold-light);font-style:italic}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-continue{
+  flex-direction:column;gap:2px;padding:10px 22px;max-width:100%;
+  background:rgba(228,197,110,.22);
+}
+.btn-continue:hover{background:rgba(228,197,110,.34)}
+.btn-continue[hidden]{display:none}
+.continue-kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em}
+.continue-place{
+  font-family:"EB Garamond",Georgia,serif;font-size:16px;letter-spacing:.02em;
+  font-style:italic;line-height:1.35;color:var(--parchment);text-align:center;
+}
 .btn-primary,.btn-secondary,.mail-btn{
   min-height:48px;padding:12px 22px;
   font-family:Cinzel,serif;font-size:14px;letter-spacing:.12em;
@@ -388,7 +399,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   .books-grid,.about-grid,.mail-tiers,.chapter-guide{grid-template-columns:1fr}
   .hero{min-height:auto;padding-top:92px;padding-bottom:36px}
   .hero-scroll{position:static;transform:none;margin-top:28px}
-  .hero-ctas .btn-primary,.hero-ctas .btn-secondary{width:100%}
+  .hero-ctas .btn-primary,.hero-ctas .btn-secondary,.hero-ctas .btn-continue{width:100%}
   .ways{flex-direction:column;align-items:stretch}
   .ways a{justify-content:center}
   .mail-row{flex-direction:column}
@@ -454,6 +465,10 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
     <p class="hero-subtitle">BOOKS I &amp; II — NOW AVAILABLE AS CHAPTERS</p>
     <p class="hero-tagline">Between the <em>faithful whisper</em> and the <em>brighter ache</em>, two angels watch the terrifying gift of choice unfold — and ask the question that echoes from Eden to now:<br><em>Why is the beauty worth the breaking?</em></p>
     <div class="hero-ctas">
+      <a href="read.html" class="btn-primary btn-continue" id="continue-reading" hidden>
+        <span class="continue-kicker">CONTINUE READING</span>
+        <span class="continue-place" id="continue-place"></span>
+      </a>
       <a href="#books" class="btn-primary">ENTER THE STORY</a>
       <a href="codex.html" class="btn-secondary">EXPLORE THE CODEX</a>
     </div>
@@ -840,6 +855,36 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
       btn.setAttribute("aria-selected", "true");
     });
   });
+
+  (function showContinueReading() {
+    var link = document.getElementById("continue-reading");
+    var placeEl = document.getElementById("continue-place");
+    if (!link || !placeEl) return;
+    var place = null;
+    try {
+      var raw = localStorage.getItem("btt-place");
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      var book = String(parsed && parsed.b);
+      var chapter = Number(parsed && parsed.c);
+      if ((book !== "1" && book !== "2") || !Number.isInteger(chapter) || chapter < 1) return;
+      place = { b: book, c: chapter };
+    } catch (e) {
+      return;
+    }
+    fetch("ch/" + place.b + "-" + place.c + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })
+      .then(function (data) {
+        if (!data || !data.chapter || data.chapter.n !== place.c) return;
+        var numeral = data.numeral || (place.b === "2" ? "Book II" : "Book I");
+        var title = data.chapter.title ? " · " + data.chapter.title : "";
+        placeEl.textContent = numeral + ", Chapter " + place.c + title;
+        link.href = "read.html?b=" + place.b + "&c=" + place.c;
+        link.setAttribute("aria-label", "Continue reading " + numeral + ", Chapter " + place.c + (data.chapter.title ? ", " + data.chapter.title : ""));
+        link.hidden = false;
+      })
+      .catch(function () {});
+  })();
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cvs = document.getElementById("star-canvas");
