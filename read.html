@@ -63,8 +63,29 @@ nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;col
 <script>
 const page = document.getElementById("page");
 const params = new URLSearchParams(location.search);
-let bookId = params.get("b") === "2" ? "2" : "1";
-let chapterN = Number(params.get("c") || "1");
+const hasBook = params.has("b");
+const hasChapter = params.has("c");
+
+function readSavedPlace() {
+  try {
+    const raw = localStorage.getItem("btt-place");
+    if (!raw) return null;
+    const place = JSON.parse(raw);
+    const book = String(place && place.b);
+    const chapter = Number(place && place.c);
+    if ((book !== "1" && book !== "2") || !Number.isInteger(chapter) || chapter < 1) return null;
+    return { b: book, c: chapter };
+  } catch (e) {
+    return null;
+  }
+}
+
+const saved = (!hasBook && !hasChapter) ? readSavedPlace() : null;
+let bookId = hasBook ? (params.get("b") === "2" ? "2" : "1") : (saved ? saved.b : "1");
+let chapterN = hasChapter ? Number(params.get("c") || "1") : (saved ? saved.c : 1);
+if (!Number.isInteger(chapterN) || chapterN < 1) chapterN = saved ? saved.c : 1;
+if (!Number.isInteger(chapterN) || chapterN < 1) chapterN = 1;
+const resumed = Boolean(saved);
 
 function rich(text) {
   if (/^(\*\s*){3}$/.test(text)) return '<div class="scene" aria-hidden="true">◆</div>';
@@ -78,10 +99,20 @@ function escapeHtml(s) {
   return s.replace(/[&<>]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
 }
 
-fetch("ch/" + bookId + "-" + chapterN + ".json")
-  .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
-  .then(data => render(data))
-  .catch(() => { page.textContent = "The chapter could not be opened. Return home and try again."; });
+function openChapter(book, chapter, allowFallback) {
+  fetch("ch/" + book + "-" + chapter + ".json")
+    .then(r => { if (!r.ok) throw new Error("missing"); return r.json(); })
+    .then(data => render(data))
+    .catch(() => {
+      if (allowFallback && (book !== "1" || chapter !== 1)) {
+        openChapter("1", 1, false);
+        return;
+      }
+      page.textContent = "The chapter could not be opened. Return home and try again.";
+    });
+}
+
+openChapter(bookId, chapterN, resumed);
 
 function render(data) {
   const chapter = data.chapter;
