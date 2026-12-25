@@ -19,15 +19,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0b08;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08}
+:root{--bg:#0d0b08;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08;--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.7;background:var(--bg);color:var(--parchment)}
+body.drawer-open{overflow:hidden}
 a{color:var(--gold-light)}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 22px;background:rgba(13,11,8,.96);border-bottom:1px solid var(--line)}
-.brand{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;color:var(--gold);text-decoration:none}
-.progress{margin-left:auto;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--dim)}
-button, .chapbtn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--parchment);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) 14px calc(16px + var(--safe-left));background:rgba(13,11,8,.96);border-bottom:1px solid var(--line)}
+.brand{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--gold);text-decoration:none;min-width:0;flex:1 1 auto}
+.progress{margin-left:auto;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;flex:0 0 auto}
+button, .chapbtn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--parchment);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer;flex:0 0 auto}
 .bar{height:3px;background:#3d3426}
 .bar > div{height:100%;background:var(--gold)}
 main{max-width:40rem;margin:0 auto;padding:40px 22px 80px}
@@ -55,13 +56,13 @@ nav.turn{display:grid;gap:12px;margin-top:36px;border-top:1px solid var(--line);
 nav.turn a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border:1px solid var(--line);text-decoration:none;color:var(--parchment)}
 nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;color:var(--dim)}
 .endnote{border:1px solid var(--line);padding:12px 14px;color:var(--dim)}
-#drawer{position:fixed;inset:0;background:rgba(13,11,8,.97);overflow:auto;padding:18px 22px 40px}
+#drawer{position:fixed;inset:0;z-index:30;background:rgba(13,11,8,.97);overflow:auto;overscroll-behavior:contain;padding:calc(18px + var(--safe-top)) calc(22px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(22px + var(--safe-left))}
 #drawer[hidden]{display:none}
 #drawer ol{list-style:none;max-width:40rem;margin:16px auto}
 #drawer a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px;text-decoration:none;color:var(--parchment)}
 #drawer a.on{background:var(--raise);color:var(--gold-light)}
 #drawer .n{font-family:Cinzel,serif;font-size:12px;color:var(--dim)}
-#player{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(13,11,8,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(13,11,8,.97);border-top:1px solid var(--line);padding:10px calc(14px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(14px + var(--safe-left));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #player[hidden]{display:none}
 .player-row{display:flex;align-items:center;gap:10px;max-width:40rem;margin:0 auto}
 .player-row + .player-row{margin-top:8px}
@@ -405,7 +406,8 @@ function paintHighlight(index, forceScroll) {
   el.classList.add("on");
   if (Date.now() < userScrollUntil && !forceScroll) return;
   const rect = el.getBoundingClientRect();
-  const topSafe = 72;
+  const headerEl = document.querySelector("header");
+  const topSafe = (headerEl ? headerEl.getBoundingClientRect().bottom : 72) + 8;
   const bottomSafe = playerEl.hidden ? 24 : playerEl.offsetHeight + 16;
   if (rect.top < topSafe || rect.bottom > (window.innerHeight - bottomSafe)) {
     el.scrollIntoView({ block: "center", behavior: forceScroll ? "smooth" : "smooth" });
@@ -495,13 +497,19 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) savePosition(true);
 });
 
+function setChapterDrawer(open) {
+  const drawer = document.getElementById("drawer");
+  const openBtn = document.getElementById("open");
+  drawer.hidden = !open;
+  openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.classList.toggle("drawer-open", open);
+  if (open) document.getElementById("close").focus();
+}
 document.getElementById("open").onclick = () => {
-  document.getElementById("drawer").hidden = false;
-  document.getElementById("open").setAttribute("aria-expanded", "true");
+  setChapterDrawer(document.getElementById("drawer").hidden);
 };
 document.getElementById("close").onclick = () => {
-  document.getElementById("drawer").hidden = true;
-  document.getElementById("open").setAttribute("aria-expanded", "false");
+  setChapterDrawer(false);
 };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") document.getElementById("close").click();
