@@ -1,5 +1,5 @@
 /* Between Two Thrones service worker: cache the app shell, keep chapters fresh. */
-const SHELL_CACHE = "btt-shell-v1";
+const SHELL_CACHE = "btt-shell-v2";
 const CHAPTER_CACHE = "btt-chapters-v1";
 const MEDIA_CACHE = "btt-media-v1";
 
