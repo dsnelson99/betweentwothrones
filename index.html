@@ -46,6 +46,10 @@
   --purple:#c4b0e8;
   --purple-deep:#b09de0;
   --ink:#0d0b08;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -72,7 +76,8 @@ body{
 
 #nav{
   position:fixed;top:0;left:0;right:0;z-index:200;
-  padding:0 28px;height:64px;
+  padding:var(--safe-top) calc(28px + var(--safe-right)) 0 calc(28px + var(--safe-left));
+  height:calc(64px + var(--safe-top));
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   background:rgba(11,10,14,0);border-bottom:1px solid transparent;
   transition:background .4s,border-color .4s;
@@ -104,6 +109,7 @@ body{
   position:fixed;inset:0;z-index:250;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   background:rgba(10,8,5,.98);
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   opacity:0;pointer-events:none;
 }
 .nav-drawer.open{opacity:1;pointer-events:all}
@@ -117,7 +123,7 @@ body{
 .hero{
   position:relative;min-height:100vh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:108px 24px 88px;overflow:hidden;
+  text-align:center;padding:calc(108px + var(--safe-top)) 24px 88px;overflow:hidden;
 }
 .hero-img{position:absolute;inset:0}
 .hero-img img{
@@ -201,7 +207,7 @@ body{
 }
 .ways a:hover{border-color:var(--gold);color:var(--gold-light)}
 
-section{padding:88px 24px;scroll-margin-top:72px}
+section{padding:88px 24px;scroll-margin-top:calc(72px + var(--safe-top))}
 .section-inner{max-width:1080px;margin:0 auto}
 .section-rule{display:flex;align-items:center;gap:16px;margin-bottom:14px}
 .section-rule-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
@@ -399,12 +405,12 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
 @media (max-width:768px){
   .nav-links,.nav-spotify{display:none}
   .nav-hamburger{display:flex}
-  #nav{padding:0 14px}
+  #nav{padding:var(--safe-top) calc(14px + var(--safe-right)) 0 calc(14px + var(--safe-left))}
   .nav-logo{font-size:11px;letter-spacing:.08em}
 }
 @media (max-width:700px){
   .books-grid,.about-grid,.mail-tiers,.chapter-guide{grid-template-columns:1fr}
-  .hero{min-height:auto;padding-top:92px;padding-bottom:36px}
+  .hero{min-height:auto;padding-top:calc(92px + var(--safe-top));padding-bottom:36px}
   .hero-scroll{position:static;transform:none;margin-top:28px}
   .hero-ctas .btn-primary,.hero-ctas .btn-secondary,.hero-ctas .btn-continue{width:100%}
   .ways{flex-direction:column;align-items:stretch}
@@ -889,6 +895,10 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
         link.href = "read.html?b=" + place.b + "&c=" + place.c;
         link.setAttribute("aria-label", "Continue reading " + numeral + ", Chapter " + place.c + (data.chapter.title ? ", " + data.chapter.title : ""));
         link.hidden = false;
+        if (location.hash) {
+          var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (target) target.scrollIntoView();
+        }
       })
       .catch(function () {});
   })();
