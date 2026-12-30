@@ -3,7 +3,7 @@
 .nc-sheen{position:absolute;inset:0;pointer-events:none}
 .nc-bar{display:block;height:3px;width:42px;border-radius:1px;margin-bottom:12px}
 .nc-kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.08em;margin-bottom:6px}
-.nc-name{font-family:"Cinzel Decorative",serif;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-bottom:6px}
+.nc-name{font-family:"Cinzel",serif;font-size:clamp(20px,2.6vw,28px);line-height:1.15;margin-bottom:6px}
 .nc-epithet{font-family:Cinzel,serif;font-size:14px;letter-spacing:.06em;color:var(--parchment);margin-bottom:10px}
 .nc-quote{font-style:italic;font-size:17px;line-height:1.65;color:var(--parchment);margin-bottom:10px}
 .nc-role{font-size:16px;line-height:1.55;color:var(--parchment-dim);margin-bottom:12px}

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Read — Between Two Thrones</title>
-<meta name="description" content="Read Between Two Thrones by Dale Snelson. Book I, the final edition, and Book II, the rewrite in progress.">
+<meta name="description" content="Read and listen to Between Two Thrones by Dale Snelson. Book I, the final edition, and Book II, the rewrite in progress.">
 <link rel="canonical" href="https://betweentwothrones.com/read.html">
-<meta name="theme-color" content="#0d0b08">
+<meta name="theme-color" content="#07060a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Two Thrones">
@@ -14,67 +14,105 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230d0b08'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Between Two Thrones">
+<meta property="og:title" content="Read — Between Two Thrones">
+<meta property="og:description" content="Read and listen to Between Two Thrones, with chapter audio and read-along highlighting.">
+<meta property="og:url" content="https://betweentwothrones.com/read.html">
+<meta property="og:image" content="https://betweentwothrones.com/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read — Between Two Thrones">
+<meta name="twitter:description" content="Read and listen to Between Two Thrones, with chapter audio and read-along highlighting.">
+<meta name="twitter:image" content="https://betweentwothrones.com/og-share.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2307060a'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#0d0b08;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08;--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
+:root{--bg:#07060a;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08;--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--read-size:21px;--read-leading:1.8;--read-track:0;--read-word:.02em}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"EB Garamond",Georgia,serif;font-size:20px;line-height:1.7;background:var(--bg);color:var(--parchment)}
+body{font-family:"EB Garamond",Georgia,serif;font-size:var(--read-size);line-height:var(--read-leading);letter-spacing:var(--read-track);word-spacing:var(--read-word);background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(228,197,110,.08),transparent 55%),var(--bg);color:var(--parchment);font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
+h1,h2,.brand,.next-title,.ch-label{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
 body.drawer-open{overflow:hidden}
+body.dyslexia{--read-size:22px;--read-leading:2.05;--read-track:.04em;--read-word:.16em;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
 a{color:var(--gold-light)}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(14px + var(--safe-top)) calc(16px + var(--safe-right)) 14px calc(16px + var(--safe-left));background:rgba(13,11,8,.96);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(12px + var(--safe-top)) calc(14px + var(--safe-right)) 12px calc(14px + var(--safe-left));background:rgba(7,6,10,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .brand{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--gold);text-decoration:none;min-width:0;flex:1 1 auto}
-.progress{margin-left:auto;font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;flex:0 0 auto}
-button, .chapbtn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--parchment);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer;flex:0 0 auto}
+.progress{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--dim);white-space:nowrap;flex:0 0 auto}
+button,.chapbtn,.tool{font-family:Cinzel,serif;font-size:12px;letter-spacing:.1em;color:var(--parchment);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 12px;cursor:pointer;flex:0 0 auto}
+.tool[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-light);background:rgba(228,197,110,.12)}
 .bar{height:3px;background:#3d3426}
-.bar > div{height:100%;background:var(--gold)}
-main{max-width:40rem;margin:0 auto;padding:40px 22px 80px}
-body.has-player main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--gold),#f6e2a8)}
+main{max-width:40rem;margin:0 auto;padding:36px 22px 88px}
+body.has-player main{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
 .kicker{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em}
 .kicker.b2{color:var(--purple)}
 .kicker.b1{color:var(--gold)}
 .part{margin-top:18px;font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;color:var(--dim)}
-h1{font-family:Cinzel,serif;font-weight:600;font-size:34px;line-height:1.2;margin-top:10px}
+h1{font-family:Cinzel,serif;font-weight:600;font-size:clamp(28px,5vw,36px);line-height:1.2;margin-top:10px}
 .ch-label{display:block;font-family:"EB Garamond",serif;font-style:italic;font-size:20px;color:var(--dim);margin-bottom:6px}
+body.dyslexia .ch-label,body.dyslexia h1{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-style:normal}
 .reading{margin-top:28px}
-.reading p{margin:0 0 1.05em}
-.reading p:first-of-type::first-letter{font-family:Cinzel,serif;float:left;font-size:52px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
+.reading p{margin:0 0 1.15em}
+.reading p:first-of-type::first-letter{font-family:Cinzel,serif;float:left;font-size:54px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
 .reading.b2 p:first-of-type::first-letter{color:var(--purple)}
 .reading.wrapped p:first-of-type::first-letter{font-family:inherit;float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
-.reading .drop{font-family:Cinzel,serif;float:left;font-size:52px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
+.reading .drop{font-family:Cinzel,serif;float:left;font-size:54px;line-height:.8;padding:4px 8px 0 0;color:var(--gold)}
 .reading.b2 .drop{color:var(--purple)}
+body.dyslexia .reading .drop,body.dyslexia .reading p:first-of-type::first-letter{font-family:inherit;float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
 .reading .w{border-radius:3px;padding:0 .04em}
 .reading.hl .w{cursor:pointer}
 .reading.hl .w.on{background:rgba(228,197,110,.28);color:var(--gold-light);box-shadow:0 0 0 1px rgba(228,197,110,.18)}
 .reading.hl.b2 .w.on{background:rgba(196,176,232,.28);color:#efe6ff;box-shadow:0 0 0 1px rgba(196,176,232,.2)}
 .scene{text-align:center;color:var(--gold);letter-spacing:.4em;margin:8px 0 22px;font-size:12px}
-nav.turn{display:grid;gap:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+.library-more{margin-top:28px;padding:16px;border:1px solid var(--line);background:rgba(18,16,12,.7)}
+.library-more h2{font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;color:var(--gold-light);margin-bottom:10px}
+.library-more a{display:inline-flex;align-items:center;min-height:44px;margin:0 8px 8px 0;padding:6px 10px;border:1px solid var(--line);text-decoration:none;color:var(--parchment)}
+.next-card{display:block;margin-top:40px;padding:22px 20px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(228,197,110,.12),rgba(18,16,12,.9));text-decoration:none;color:inherit;border-radius:4px}
+.next-card.b2{border-color:rgba(196,176,232,.7);background:linear-gradient(180deg,rgba(176,157,224,.12),rgba(18,14,24,.92))}
+.next-kicker{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;color:var(--gold-light);margin-bottom:8px}
+.next-card.b2 .next-kicker{color:var(--purple)}
+.next-title{font-family:Cinzel,serif;font-size:24px;line-height:1.3;color:var(--parchment)}
+.next-go{display:inline-flex;margin-top:14px;min-height:44px;align-items:center;font-family:Cinzel,serif;font-size:13px;letter-spacing:.12em;color:var(--gold-light)}
+nav.turn{display:grid;gap:12px;margin-top:18px}
 @media(min-width:700px){nav.turn{grid-template-columns:1fr 1fr}}
 nav.turn a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:12px 14px;border:1px solid var(--line);text-decoration:none;color:var(--parchment)}
 nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;color:var(--dim)}
 .endnote{border:1px solid var(--line);padding:12px 14px;color:var(--dim)}
-#drawer{position:fixed;inset:0;z-index:30;background:rgba(13,11,8,.97);overflow:auto;overscroll-behavior:contain;padding:calc(18px + var(--safe-top)) calc(22px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(22px + var(--safe-left))}
+#drawer{position:fixed;inset:0;z-index:30;background:#07060a;overflow:auto;overscroll-behavior:contain;padding:calc(18px + var(--safe-top)) calc(22px + var(--safe-right)) calc(40px + var(--safe-bottom)) calc(22px + var(--safe-left))}
+.book-switch{display:flex;gap:8px;max-width:40rem;margin:12px auto 0}
+.book-switch a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);text-decoration:none;color:var(--parchment);font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em}
+.book-switch a.on{border-color:var(--gold);color:var(--gold-light)}
 #drawer[hidden]{display:none}
 #drawer ol{list-style:none;max-width:40rem;margin:16px auto}
 #drawer a{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:8px;text-decoration:none;color:var(--parchment)}
 #drawer a.on{background:var(--raise);color:var(--gold-light)}
 #drawer .n{font-family:Cinzel,serif;font-size:12px;color:var(--dim)}
-#player{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(13,11,8,.97);border-top:1px solid var(--line);padding:10px calc(14px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(14px + var(--safe-left));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(7,6,10,.97);border-top:1px solid var(--line);padding:12px calc(14px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(14px + var(--safe-left));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -12px 40px rgba(0,0,0,.35)}
 #player[hidden]{display:none}
-.player-row{display:flex;align-items:center;gap:10px;max-width:40rem;margin:0 auto}
+#player.listen-ready{box-shadow:0 -12px 40px rgba(228,197,110,.18)}
+.player-row{display:flex;align-items:center;gap:8px;max-width:40rem;margin:0 auto}
 .player-row + .player-row{margin-top:8px}
-#play{min-width:52px;padding:0 12px;border-color:var(--gold);color:var(--gold-light)}
+#play{min-width:64px;padding:0 14px;border-color:var(--gold);color:var(--gold-light);background:rgba(228,197,110,.14)}
+#skip-back,#skip-fwd{min-width:48px;padding:0 8px}
 #time{font-family:Cinzel,serif;font-size:11px;letter-spacing:.08em;color:var(--dim);min-width:5.6rem;text-align:right}
 #seek{flex:1;accent-color:var(--gold);height:28px;cursor:pointer}
 #speed,#hl{min-width:52px;padding:0 10px}
 #hl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-light)}
 #player-title{flex:1;font-family:Cinzel,serif;font-size:11px;letter-spacing:.12em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:420px){
-  #time{min-width:4.8rem;font-size:10px}
+@media(max-width:520px){
+  header{flex-wrap:wrap}
+  .brand{font-size:11px;flex:1 1 100%}
+  .progress{margin-right:auto}
+  #time{min-width:auto;font-size:11px;margin-left:auto}
   #player-title{display:none}
+  header .tool,#open{padding:0 8px;font-size:11px}
+  .player-row{flex-wrap:wrap}
+  #seek{flex:1 1 100%;order:5}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
 }
 </style>
 </head>
@@ -82,33 +120,43 @@ nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;col
 <header>
   <a class="brand" href="/">BETWEEN TWO THRONES</a>
   <span class="progress" id="progress"></span>
+  <button type="button" class="tool" id="dyslexia" aria-pressed="false">EASY READ</button>
   <button type="button" id="open" aria-expanded="false">CHAPTERS</button>
 </header>
 <div class="bar" aria-hidden="true"><div id="meter"></div></div>
 <div id="drawer" hidden>
   <button type="button" id="close">CLOSE</button>
+  <div class="book-switch">
+    <a href="read.html?b=1&amp;c=1" id="book1-link">BOOK I</a>
+    <a href="read.html?b=2&amp;c=1" id="book2-link">BOOK II</a>
+  </div>
   <ol id="list"></ol>
 </div>
 <main id="page"><p>Opening the chapter…</p></main>
 <div id="player" hidden>
   <audio id="audio" preload="metadata" playsinline></audio>
   <div class="player-row">
+    <button type="button" id="skip-back" aria-label="Back 15 seconds">−15</button>
     <button type="button" id="play" aria-label="Play">PLAY</button>
+    <button type="button" id="skip-fwd" aria-label="Forward 15 seconds">+15</button>
     <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Playback position">
     <span id="time">0:00 / 0:00</span>
   </div>
   <div class="player-row">
     <span id="player-title"></span>
-    <button type="button" id="speed" aria-label="Playback speed">1x</button>
+    <button type="button" id="speed" aria-label="Playback speed 1x">1x</button>
     <button type="button" id="hl" aria-pressed="true" hidden>READ</button>
   </div>
 </div>
 <script src="pwa.js"></script>
+<script src="live-chapters.js"></script>
+<script src="library-links.js"></script>
 <script>
 const page = document.getElementById("page");
 const params = new URLSearchParams(location.search);
 const hasBook = params.has("b");
 const hasChapter = params.has("c");
+const wantListen = params.get("listen") === "1";
 const SPEEDS = [0.9, 1, 1.25, 1.5];
 const playerEl = document.getElementById("player");
 const audio = document.getElementById("audio");
@@ -118,6 +166,7 @@ const timeEl = document.getElementById("time");
 const speedBtn = document.getElementById("speed");
 const hlBtn = document.getElementById("hl");
 const playerTitle = document.getElementById("player-title");
+const dyslexiaBtn = document.getElementById("dyslexia");
 
 let currentBook = "1";
 let currentChapter = 1;
@@ -148,6 +197,14 @@ function readSavedPlace() {
     return null;
   }
 }
+
+function applyDyslexia(on) {
+  document.body.classList.toggle("dyslexia", on);
+  dyslexiaBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  try { localStorage.setItem("btt-dyslexia", on ? "1" : "0"); } catch (e) {}
+}
+try { applyDyslexia(localStorage.getItem("btt-dyslexia") === "1"); } catch (e) {}
+dyslexiaBtn.onclick = () => applyDyslexia(!document.body.classList.contains("dyslexia"));
 
 const saved = (!hasBook && !hasChapter) ? readSavedPlace() : null;
 let bookId = hasBook ? (params.get("b") === "2" ? "2" : "1") : (saved ? saved.b : "1");
@@ -223,22 +280,42 @@ function render(data) {
   currentChapter = chapter.n;
   currentMeta = data;
   wrapIndex = 0;
+  const nextCard = next
+    ? '<a class="next-card ' + accent + '" href="read.html?b=' + data.book + "&c=" + next.n + '"><p class="next-kicker">NEXT CHAPTER</p><p class="next-title">' + escapeHtml(next.title) + '</p><span class="next-go">CONTINUE</span></a>'
+    : (data.book === "1"
+      ? '<a class="next-card b2" href="read.html?b=2&c=1"><p class="next-kicker">BOOK II · CHAPTER 1</p><p class="next-title">The Pleasing Aroma</p><span class="next-go">CONTINUE</span></a>'
+      : '<p class="endnote">The next chapter is still being written.</p>');
   page.innerHTML =
     '<p class="kicker ' + accent + '">' + data.numeral + " · " + data.status + "</p>" +
     (chapter.part ? '<p class="part">' + escapeHtml(chapter.part) + "</p>" : "") +
     "<h1><span class=\"ch-label\">Chapter " + chapter.n + "</span>" + escapeHtml(chapter.title) + "</h1>" +
     '<div class="reading ' + accent + '">' + chapter.paragraphs.map(p => rich(p, false)).join("") + "</div>" +
+    nextCard +
     '<nav class="turn" aria-label="Chapter">' +
       (prev ? '<a href="read.html?b=' + data.book + "&c=" + prev.n + '"><span>PREVIOUS</span>' + escapeHtml(prev.title) + "</a>" : "<span></span>") +
-      (next ? '<a href="read.html?b=' + data.book + "&c=" + next.n + '"><span>NEXT</span>' + escapeHtml(next.title) + "</a>"
-            : '<p class="endnote">' + (data.book === "2" ? "The next chapter is still being written." : "End of the book.") + "</p>") +
+      "<span></span>" +
     "</nav>";
   const list = document.getElementById("list");
   list.innerHTML = data.toc.map(c =>
     '<li><a class="' + (c.n === chapter.n ? "on" : "") + '" href="read.html?b=' + data.book + "&c=" + c.n + '"><span class="n">' + c.n + "</span><span>" + escapeHtml(c.title) + "</span></a></li>"
   ).join("");
+  document.getElementById("book1-link").classList.toggle("on", String(data.book) === "1");
+  document.getElementById("book2-link").classList.toggle("on", String(data.book) === "2");
   window.scrollTo(0, 0);
   setupAudio(data);
+  if (window.BTTLibrary) {
+    BTTLibrary.forChapter(data.book, chapter.n).then(entries => {
+      if (!entries.length || currentChapter !== chapter.n || currentBook !== String(data.book)) return;
+      const box = document.createElement("aside");
+      box.className = "library-more";
+      box.innerHTML = "<h2>LEARN MORE IN THE LIBRARY</h2>" + entries.map(entry =>
+        '<a href="library.html#' + escapeHtml(entry.id) + '">' + escapeHtml(entry.title) + "</a>"
+      ).join("");
+      const turn = page.querySelector("nav.turn");
+      if (turn) page.insertBefore(box, turn);
+      else page.appendChild(box);
+    }).catch(() => {});
+  }
 }
 
 function hidePlayer() {
@@ -249,6 +326,7 @@ function hidePlayer() {
   audio.removeAttribute("src");
   audio.load();
   playerEl.hidden = true;
+  playerEl.classList.remove("listen-ready");
   document.body.classList.remove("has-player");
   hlBtn.hidden = true;
   timings = null;
@@ -272,13 +350,19 @@ function setupAudio(data) {
       restorePosition();
       setMediaSession(data);
       updateTime();
+      if (wantListen) {
+        playerEl.classList.add("listen-ready");
+        playBtn.focus();
+      }
       return fetch(timingsSrc(data.book, data.chapter.n));
     })
     .then(r => (r && r.ok) ? r.json() : null)
     .then(payload => {
       if (!payload || !Array.isArray(payload.words) || !payload.words.length) return;
       timings = payload.words;
-      applyWordWrap(data);
+      const wrap = () => applyWordWrap(data);
+      if ("requestIdleCallback" in window) requestIdleCallback(wrap, { timeout: 800 });
+      else setTimeout(wrap, 0);
     })
     .catch(() => hidePlayer());
 }
@@ -327,8 +411,8 @@ function setMediaSession(data) {
   };
   bind("play", () => { userTouchedPlayback = true; audio.play(); });
   bind("pause", () => audio.pause());
-  bind("seekbackward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10)); });
-  bind("seekforward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 10)); });
+  bind("seekbackward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 15)); });
+  bind("seekforward", (d) => { userTouchedPlayback = true; audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + ((d && d.seekOffset) || 15)); });
   bind("seekto", (d) => { if (d && typeof d.seekTime === "number") { userTouchedPlayback = true; audio.currentTime = d.seekTime; } });
   bind("stop", () => { userTouchedPlayback = true; audio.pause(); audio.currentTime = 0; });
 }
@@ -410,7 +494,7 @@ function paintHighlight(index, forceScroll) {
   const topSafe = (headerEl ? headerEl.getBoundingClientRect().bottom : 72) + 8;
   const bottomSafe = playerEl.hidden ? 24 : playerEl.offsetHeight + 16;
   if (rect.top < topSafe || rect.bottom > (window.innerHeight - bottomSafe)) {
-    el.scrollIntoView({ block: "center", behavior: forceScroll ? "smooth" : "smooth" });
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 }
 function highlightLoop() {
@@ -433,6 +517,18 @@ playBtn.onclick = () => {
   userTouchedPlayback = true;
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
+};
+document.getElementById("skip-back").onclick = () => {
+  userTouchedPlayback = true;
+  audio.currentTime = Math.max(0, audio.currentTime - 15);
+  updateTime();
+  paintHighlight(findWordIndex(audio.currentTime), true);
+};
+document.getElementById("skip-fwd").onclick = () => {
+  userTouchedPlayback = true;
+  audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+  updateTime();
+  paintHighlight(findWordIndex(audio.currentTime), true);
 };
 audio.addEventListener("play", () => {
   playBtn.textContent = "PAUSE";
@@ -481,6 +577,7 @@ speedBtn.onclick = () => {
   const rate = SPEEDS[speedIndex];
   audio.playbackRate = rate;
   speedBtn.textContent = rate + "x";
+  speedBtn.setAttribute("aria-label", "Playback speed " + rate + "x");
 };
 hlBtn.onclick = () => {
   highlightOn = !highlightOn;

@@ -1,12 +1,12 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap');
+@import url('fonts/fonts.css');
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;min-height:100vh;background:#0d0b08;overflow-x:hidden}
 :root{--gold:#c9a84c;--gold-light:#e8c96a;--gold-dim:#7a6130;--parchment:#c4b48a;--parchment-dim:#8a7a5a}
 body{font-family:'EB Garamond',Georgia,serif;background:#0d0b08;color:var(--parchment)}
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#0a0805}::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
 .header{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--gold-dim);background:rgba(18,14,8,.98);position:sticky;top:0;z-index:100;flex-wrap:wrap}
 .crown-box{width:42px;height:42px;border:1.5px solid var(--gold);border-radius:5px;display:flex;align-items:center;justify-content:center;background:rgba(201,168,76,.08);flex-shrink:0}
-.h-title{font-family:'Cinzel Decorative',serif;font-size:15px;letter-spacing:.15em;color:var(--gold);text-shadow:0 0 16px rgba(201,168,76,.4)}
+.h-title{font-family:'Cinzel',serif;font-size:15px;letter-spacing:.15em;color:var(--gold);text-shadow:0 0 16px rgba(201,168,76,.4)}
 .h-sub{font-size:11px;letter-spacing:.1em;color:var(--gold-dim);margin-top:3px}
 .h-back{margin-left:auto;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;color:var(--parchment-dim);text-decoration:none;padding:9px 18px;border:.5px solid var(--gold-dim);border-radius:1px;transition:all .2s;flex-shrink:0}
 .h-back:hover{color:var(--gold);border-color:var(--gold)}
@@ -23,7 +23,7 @@ body{font-family:'EB Garamond',Georgia,serif;background:#0d0b08;color:var(--parc
 .lamb-entry::before{content:'';position:absolute;inset:8px;border:.5px solid rgba(201,168,76,.25);border-radius:1px;pointer-events:none}
 .lamb-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% -10%,rgba(201,168,76,.05) 0deg,transparent 3deg,transparent 10deg);opacity:.65;pointer-events:none}
 .lamb-above{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.38em;color:var(--gold-dim);margin-bottom:14px}
-.lamb-name{font-family:'Cinzel Decorative',serif;font-size:clamp(24px,4.5vw,48px);color:var(--gold);text-shadow:0 0 36px rgba(201,168,76,.65);margin-bottom:9px}
+.lamb-name{font-family:'Cinzel',serif;font-size:clamp(24px,4.5vw,48px);color:var(--gold);text-shadow:0 0 36px rgba(201,168,76,.65);margin-bottom:9px}
 .lamb-epithet{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:var(--parchment-dim);margin-bottom:16px}
 .lamb-div{width:70px;height:.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 16px}
 .lamb-quote{font-style:italic;font-size:15px;color:var(--parchment);line-height:1.7;max-width:520px;margin:0 auto 20px;opacity:.9}

@@ -6,7 +6,11 @@
 <title>Research and Sources — Between Two Thrones</title>
 <meta name="description" content="Research and sources behind Between Two Thrones. Scripture, ancient Jewish and early Christian tradition, ancient Near Eastern history, and the author’s creative fiction, kept in four clear tiers.">
 <link rel="canonical" href="https://betweentwothrones.com/sources.html">
-<meta name="theme-color" content="#0d0b08">
+<meta name="theme-color" content="#07060a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeruel and Samyaza, the two angel brothers of Between Two Thrones.">
+<meta name="twitter:image:alt" content="Zeruel and Samyaza, the two angel brothers of Between Two Thrones.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Between Two Thrones">
 <meta property="og:title" content="Research and Sources — Between Two Thrones">
@@ -18,9 +22,8 @@
 <meta name="twitter:description" content="Where Scripture, tradition, history, and storytelling meet in Between Two Thrones.">
 <meta name="twitter:image" content="https://betweentwothrones.com/og-share.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230d0b08'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.replace("no-js","js");</script>
 <style>
 :root{
@@ -30,12 +33,12 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.75;background:var(--bg);color:var(--parchment);overflow-x:hidden;font-variant-ligatures:none}
+body{font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.75;background:var(--bg);color:var(--parchment);overflow-x:hidden;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 .skip{position:absolute;left:12px;top:8px;z-index:400;padding:10px 14px;background:var(--gold);color:var(--ink);font-family:Cinzel,serif;font-size:14px;letter-spacing:.08em;text-decoration:none;transform:translateY(-140%)}
 .skip:focus{transform:none}
-#nav{position:sticky;top:0;z-index:200;padding:0 28px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(11,10,14,.96);border-bottom:1px solid rgba(224,197,122,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.nav-logo{font-family:"Cinzel Decorative",serif;font-size:13px;letter-spacing:.12em;color:var(--gold);text-decoration:none}
+#nav{position:sticky;top:0;z-index:300;padding:0 28px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(11,10,14,.96);border-bottom:1px solid rgba(224,197,122,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav-logo{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.12em;color:var(--gold);text-decoration:none}
 .nav-links{display:flex;gap:18px;list-style:none;align-items:center;flex-wrap:wrap}
 .nav-links a{font-family:Cinzel,serif;font-size:12px;letter-spacing:.14em;color:var(--parchment-dim);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--gold-light)}
@@ -44,10 +47,10 @@ body{font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.75;bac
 .nav-drawer{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,8,5,.98);opacity:0;pointer-events:none}
 .nav-drawer.open{opacity:1;pointer-events:all}
 .nav-drawer a{font-family:Cinzel,serif;font-size:15px;letter-spacing:.16em;color:var(--parchment);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 16px}
-.hero{padding:56px 24px 28px;text-align:center}
+.hero{padding:calc(96px + var(--safe-top)) 24px 28px;text-align:center}
 .topic,#topics{scroll-margin-top:80px}
 .hero-kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.2em;color:var(--gold-light);margin-bottom:12px}
-h1{font-family:"Cinzel Decorative",serif;font-size:clamp(32px,5vw,52px);color:var(--gold-light);line-height:1.15;margin-bottom:14px}
+h1{font-family:"Cinzel",serif;font-size:clamp(32px,5vw,52px);color:var(--gold-light);line-height:1.15;margin-bottom:14px}
 .lead{max-width:42rem;margin:0 auto;font-size:19px;color:var(--parchment-dim)}
 .wrap{max-width:1080px;margin:0 auto;padding:12px 24px 72px}
 .tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 32px}
@@ -76,7 +79,7 @@ h1{font-family:"Cinzel Decorative",serif;font-size:clamp(32px,5vw,52px);color:va
 footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a0806;text-align:center}
 .footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin-bottom:16px}
 .footer-links a{color:var(--parchment);font-size:16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.footer-logo{font-family:"Cinzel Decorative",serif;font-size:16px;color:var(--gold-light);letter-spacing:.12em}
+.footer-logo{font-family:"Cinzel",serif;font-size:16px;color:var(--gold-light);letter-spacing:.12em}
 @media (max-width:768px){
   .nav-links{display:none}
   .nav-hamburger{display:flex}
@@ -93,12 +96,14 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
 </head>
 <body>
 <a class="skip" href="#topics">Skip to the sources</a>
-<nav id="nav">
+<nav id="nav" class="solid">
   <a href="/" class="nav-logo">BETWEEN TWO THRONES</a>
   <ul class="nav-links">
     <li><a href="/">THE WORLD</a></li>
     <li><a href="/#books">THE BOOKS</a></li>
+    <li><a href="journey.html">THE JOURNEY</a></li>
     <li><a href="codex.html">THE CODEX</a></li>
+    <li><a href="library.html">THE LIBRARY</a></li>
     <li><a href="sources.html" aria-current="page">SOURCES</a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
@@ -106,7 +111,9 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
 <div class="nav-drawer" id="nav-drawer" hidden>
   <a href="/">THE WORLD</a>
   <a href="/#books">THE BOOKS</a>
+  <a href="journey.html">THE JOURNEY</a>
   <a href="codex.html">THE CODEX</a>
+  <a href="library.html">THE LIBRARY</a>
   <a href="sources.html">SOURCES</a>
 </div>
 
@@ -472,6 +479,7 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
 <footer>
   <nav class="footer-links" aria-label="Elsewhere">
     <a href="/">The World</a>
+    <a href="journey.html">The Journey</a>
     <a href="codex.html">The Codex</a>
     <a href="sources.html">Research and sources</a>
     <a href="https://dalesnelson.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
@@ -545,5 +553,6 @@ footer{padding:36px 20px 48px;border-top:1px solid var(--line);background:#0a080
   });
 })();
 </script>
+<script src="pwa.js"></script>
 </body>
 </html>
