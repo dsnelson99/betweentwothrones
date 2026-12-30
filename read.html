@@ -28,7 +28,6 @@
 <meta name="twitter:image" content="https://betweentwothrones.com/og-share.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2307060a'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23e4c56e'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23e4c56e' opacity='.6'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="preload" href="ch/1-1.json" as="fetch" crossorigin>
 <style>
 :root{--bg:#07060a;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08;--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--read-size:21px;--read-leading:1.8;--read-track:0;--read-word:.02em}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -66,6 +65,9 @@ body.dyslexia .reading .drop,body.dyslexia .reading p:first-of-type::first-lette
 .reading.hl .w.on{background:rgba(228,197,110,.28);color:var(--gold-light);box-shadow:0 0 0 1px rgba(228,197,110,.18)}
 .reading.hl.b2 .w.on{background:rgba(196,176,232,.28);color:#efe6ff;box-shadow:0 0 0 1px rgba(196,176,232,.2)}
 .scene{text-align:center;color:var(--gold);letter-spacing:.4em;margin:8px 0 22px;font-size:12px}
+.library-more{margin-top:28px;padding:16px;border:1px solid var(--line);background:rgba(18,16,12,.7)}
+.library-more h2{font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;color:var(--gold-light);margin-bottom:10px}
+.library-more a{display:inline-flex;align-items:center;min-height:44px;margin:0 8px 8px 0;padding:6px 10px;border:1px solid var(--line);text-decoration:none;color:var(--parchment)}
 .next-card{display:block;margin-top:40px;padding:22px 20px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(228,197,110,.12),rgba(18,16,12,.9));text-decoration:none;color:inherit;border-radius:4px}
 .next-card.b2{border-color:rgba(196,176,232,.7);background:linear-gradient(180deg,rgba(176,157,224,.12),rgba(18,14,24,.92))}
 .next-kicker{font-family:Cinzel,serif;font-size:12px;letter-spacing:.16em;color:var(--gold-light);margin-bottom:8px}
@@ -146,6 +148,8 @@ nav.turn a span{font-family:Cinzel,serif;font-size:11px;letter-spacing:.14em;col
   </div>
 </div>
 <script src="pwa.js"></script>
+<script src="live-chapters.js"></script>
+<script src="library-links.js"></script>
 <script>
 const page = document.getElementById("page");
 const params = new URLSearchParams(location.search);
@@ -298,6 +302,19 @@ function render(data) {
   document.getElementById("book2-link").classList.toggle("on", String(data.book) === "2");
   window.scrollTo(0, 0);
   setupAudio(data);
+  if (window.BTTLibrary) {
+    BTTLibrary.forChapter(data.book, chapter.n).then(entries => {
+      if (!entries.length || currentChapter !== chapter.n || currentBook !== String(data.book)) return;
+      const box = document.createElement("aside");
+      box.className = "library-more";
+      box.innerHTML = "<h2>LEARN MORE IN THE LIBRARY</h2>" + entries.map(entry =>
+        '<a href="library.html#' + escapeHtml(entry.id) + '">' + escapeHtml(entry.title) + "</a>"
+      ).join("");
+      const turn = page.querySelector("nav.turn");
+      if (turn) page.insertBefore(box, turn);
+      else page.appendChild(box);
+    }).catch(() => {});
+  }
 }
 
 function hidePlayer() {

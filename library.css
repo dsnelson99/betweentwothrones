@@ -1,0 +1,41 @@
+.page-hero{padding:calc(96px + var(--safe-top)) 20px 20px;text-align:center}
+.page-kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.2em;color:var(--gold-light);margin-bottom:12px}
+h1{font-family:"Cinzel Decorative",serif;font-size:clamp(32px,5vw,52px);color:var(--gold-light);line-height:1.15;margin-bottom:14px}
+.lead{max-width:40rem;margin:0 auto;font-size:19px;color:var(--parchment-dim)}
+.wrap{max-width:1080px;margin:0 auto;padding:8px 20px 80px}
+.tools{display:grid;gap:12px;margin:8px 0 24px;padding:16px;border:1px solid var(--line);background:#12100c;border-radius:4px}
+.search{width:100%;min-height:48px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--parchment);font-family:"EB Garamond",Georgia,serif;font-size:18px}
+.search:focus{border-color:var(--gold)}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-label{font-family:Cinzel,serif;font-size:12px;letter-spacing:.12em;color:var(--gold-light);min-width:72px}
+.filter-btn{font-family:Cinzel,serif;font-size:12px;letter-spacing:.06em;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--parchment);cursor:pointer}
+.filter-btn[aria-pressed="true"],.filter-btn:hover{border-color:var(--gold);color:var(--gold-light)}
+.count{font-size:16px;color:var(--parchment-dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:block;padding:18px 16px;border:1px solid rgba(224,197,122,.32);background:#14110c;text-decoration:none;color:inherit;border-radius:4px;min-height:44px}
+.card:hover{border-color:var(--gold)}
+.card h2{font-family:Cinzel,serif;font-size:20px;line-height:1.3;color:var(--gold-light);margin:8px 0}
+.card p{font-size:16px;line-height:1.6;color:var(--parchment-dim)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.badge,.chip{display:inline-flex;align-items:center;min-height:28px;padding:3px 8px;border-radius:2px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.08em}
+.badge.scripture{color:#1a1408;background:#e4c56e}
+.badge.history{color:#102018;background:#9dcea8}
+.badge.tradition{color:#1a1228;background:#c4b0e8}
+.chip{border:1px solid var(--line);color:var(--parchment)}
+.entry{max-width:46rem;margin:0 auto}
+.entry h1{font-size:clamp(28px,4vw,42px);text-align:left;margin-top:14px}
+.entry .meta{margin-top:12px}
+.entry h2{font-family:Cinzel,serif;font-size:16px;letter-spacing:.12em;color:var(--gold-light);margin:28px 0 10px}
+.entry p,.entry li{font-size:18px;line-height:1.75;color:var(--parchment)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-light);text-decoration:none;font-family:Cinzel,serif;font-size:13px;letter-spacing:.1em}
+.figure{margin:22px 0;border:1px solid var(--line);background:#0a0806}
+.figure img{display:block;width:100%;height:auto}
+.credit{padding:10px 12px;font-size:15px;line-height:1.5;color:var(--parchment-dim)}
+.credit a{color:var(--gold-light)}
+.links,.chapters,.people{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.links a,.chapters a,.people a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);color:var(--parchment);text-decoration:none}
+.links a:hover,.chapters a:hover,.people a:hover{border-color:var(--gold);color:var(--gold-light)}
+.empty{padding:28px;text-align:center;color:var(--parchment-dim)}
+@media (max-width:700px){
+  .wrap,.page-hero{padding-left:16px;padding-right:16px}
+}

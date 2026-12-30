@@ -5,7 +5,9 @@ body{background:#07060a;padding-top:var(--nav-h)}
   background:rgba(7,6,10,.96);
   border-bottom-color:rgba(224,197,122,.4);
 }
-.source-key a{color:var(--gold-light)}
+.source-key a,#modal-library a{color:var(--gold-light)}
+#modal-library{display:flex;flex-wrap:wrap;gap:8px}
+#modal-library a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid rgba(224,197,122,.45);text-decoration:none}
 .nav{position:relative;top:auto}
 .h-title,.h-back,.tab.active{color:#e4c56e}
 .h-sub,.era-date-h,.card-role,.legend-label{color:#dccbb0}

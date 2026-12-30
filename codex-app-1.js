@@ -115,7 +115,23 @@ function openModal(id){
     '<div class="m-div"></div>'+
     '<h3 class="m-sh">RELATIONSHIPS</h3>'+
     '<div class="conn-list">'+rel+'</div>'+
-    '<div class="m-tags">'+(ch.books||[]).map(b=>'<span class="m-tag">'+esc(b)+'</span>').join('')+'<span class="m-tag">'+esc(fv.label)+'</span></div>';
+    '<div class="m-tags">'+(ch.books||[]).map(b=>'<span class="m-tag">'+esc(b)+'</span>').join('')+'<span class="m-tag">'+esc(fv.label)+'</span></div>'+
+    '<div class="m-div"></div>'+
+    '<h3 class="m-sh">IN THE LIBRARY</h3>'+
+    '<div class="m-body" id="modal-library">Looking in the Library…</div>';
+  if(window.BTTLibrary){
+    BTTLibrary.forCodexName(ch.name).then(function(entries){
+      var box=document.getElementById('modal-library');
+      if(!box)return;
+      if(!entries.length){box.textContent='No Library entries for this record yet.';return;}
+      box.innerHTML=entries.map(function(entry){
+        return '<a href="library.html#'+esc(entry.id)+'">'+esc(entry.title)+'</a>';
+      }).join('');
+    }).catch(function(){
+      var box=document.getElementById('modal-library');
+      if(box)box.textContent='The Library could not be opened.';
+    });
+  }
   mbg.hidden=false;
   mbg.classList.add('open');
   document.body.style.overflow='hidden';

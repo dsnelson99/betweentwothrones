@@ -1,5 +1,5 @@
 /* Between Two Thrones service worker: cache the app shell, keep chapters fresh. */
-const SHELL_CACHE = "btt-shell-v3";
+const SHELL_CACHE = "btt-shell-v4";
 const CHAPTER_CACHE = "btt-chapters-v1";
 const MEDIA_CACHE = "btt-media-v1";
 
@@ -9,6 +9,13 @@ const SHELL = [
   "./read.html",
   "./journey.html",
   "./codex.html",
+  "./library.html",
+  "./library.css",
+  "./library.js",
+  "./library-links.js",
+  "./live-chapters.js",
+  "./live-chapters.json",
+  "./library-entries.json",
   "./sources.html",
   "./site.css",
   "./home.css",
@@ -53,6 +60,13 @@ function isShellAsset(url) {
     path.endsWith("/read.html") ||
     path.endsWith("/journey.html") ||
     path.endsWith("/codex.html") ||
+    path.endsWith("/library.html") ||
+    path.endsWith("/library.css") ||
+    path.endsWith("/library.js") ||
+    path.endsWith("/library-links.js") ||
+    path.endsWith("/live-chapters.js") ||
+    path.endsWith("/live-chapters.json") ||
+    path.endsWith("/library-entries.json") ||
     path.endsWith("/sources.html") ||
     path.endsWith("/site.css") ||
     path.endsWith("/home.css") ||
