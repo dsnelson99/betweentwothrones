@@ -1,6 +1,7 @@
 .page-hero{padding:calc(96px + var(--safe-top)) 20px 20px;text-align:center}
 .page-kicker{font-family:Cinzel,serif;font-size:13px;letter-spacing:.2em;color:var(--gold-light);margin-bottom:12px}
-h1{font-family:"Cinzel Decorative",serif;font-size:clamp(32px,5vw,52px);color:var(--gold-light);line-height:1.15;margin-bottom:14px}
+h1{font-family:"Cinzel",serif;font-size:clamp(32px,5vw,52px);color:var(--gold-light);line-height:1.15;margin-bottom:14px;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
+.card h2,.entry h1,.entry h2{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
 .lead{max-width:40rem;margin:0 auto;font-size:19px;color:var(--parchment-dim)}
 .wrap{max-width:1080px;margin:0 auto;padding:8px 20px 80px}
 .tools{display:grid;gap:12px;margin:8px 0 24px;padding:16px;border:1px solid var(--line);background:#12100c;border-radius:4px}

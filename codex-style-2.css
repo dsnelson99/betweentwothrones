@@ -10,7 +10,7 @@
 .m-close:hover{color:var(--gold);border-color:var(--gold)}
 .m-bar{height:3px;width:56px;border-radius:1px;margin-bottom:13px}
 .m-label{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.28em;color:var(--gold-dim);margin-bottom:6px}
-.m-name{font-family:'Cinzel Decorative',serif;font-size:26px;margin-bottom:3px}
+.m-name{font-family:'Cinzel',serif;font-size:26px;margin-bottom:3px}
 .m-source{font-family:'EB Garamond',Georgia,serif;font-size:13px;letter-spacing:.02em;color:var(--parchment-dim);line-height:1.5;margin:8px 0 0;font-style:italic;}
 .m-epithet{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.15em;color:var(--parchment-dim);margin-bottom:16px}
 .m-div{height:.5px;background:linear-gradient(90deg,var(--gold-dim),transparent);margin:13px 0}
@@ -59,7 +59,8 @@
 .lore-card:hover{border-color:rgba(201,168,76,.32)}.lore-card.hidden{display:none}
 
 :root{--gold:#e4c56e;--gold-light:#f6e2a8;--gold-dim:#e0c57a;--parchment:#f4ead8;--parchment-dim:#dccbb0}
-body{font-size:18px;line-height:1.75;font-variant-ligatures:none}
+body{font-size:18px;line-height:1.75;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
+.h-title,.lamb-name,.m-name,.nc-name,h1,h2,h3{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 .skip{position:absolute;left:12px;top:8px;z-index:500;padding:10px 14px;background:var(--gold);color:#0d0b08;font-family:Cinzel,serif;font-size:14px;letter-spacing:.06em;text-decoration:none;transform:translateY(-150%)}
 .skip:focus{transform:none}

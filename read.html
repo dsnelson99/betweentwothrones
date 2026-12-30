@@ -31,7 +31,8 @@
 <style>
 :root{--bg:#07060a;--raise:#14110c;--gold:#e4c56e;--gold-light:#f6e2a8;--line:rgba(224,197,122,.45);--parchment:#f4ead8;--dim:#dccbb0;--purple:#c4b0e8;--ink:#0d0b08;--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--read-size:21px;--read-leading:1.8;--read-track:0;--read-word:.02em}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"EB Garamond",Georgia,serif;font-size:var(--read-size);line-height:var(--read-leading);letter-spacing:var(--read-track);word-spacing:var(--read-word);background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(228,197,110,.08),transparent 55%),var(--bg);color:var(--parchment)}
+body{font-family:"EB Garamond",Georgia,serif;font-size:var(--read-size);line-height:var(--read-leading);letter-spacing:var(--read-track);word-spacing:var(--read-word);background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(228,197,110,.08),transparent 55%),var(--bg);color:var(--parchment);font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
+h1,h2,.brand,.next-title,.ch-label{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0}
 body.drawer-open{overflow:hidden}
 body.dyslexia{--read-size:22px;--read-leading:2.05;--read-track:.04em;--read-word:.16em;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
 a{color:var(--gold-light)}
