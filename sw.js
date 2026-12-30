@@ -1,5 +1,5 @@
 /* Between Two Thrones service worker: cache the app shell, keep chapters fresh. */
-const SHELL_CACHE = "btt-shell-v2";
+const SHELL_CACHE = "btt-shell-v3";
 const CHAPTER_CACHE = "btt-chapters-v1";
 const MEDIA_CACHE = "btt-media-v1";
 
@@ -7,7 +7,16 @@ const SHELL = [
   "./",
   "./index.html",
   "./read.html",
+  "./journey.html",
+  "./codex.html",
+  "./sources.html",
+  "./site.css",
+  "./home.css",
+  "./site.js",
+  "./codex-polish.css",
   "./manifest.json",
+  "./img/zeruel-sm.webp",
+  "./img/samyaza-sm.webp",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
@@ -42,8 +51,16 @@ function isShellAsset(url) {
   return (
     path.endsWith("/index.html") ||
     path.endsWith("/read.html") ||
+    path.endsWith("/journey.html") ||
+    path.endsWith("/codex.html") ||
+    path.endsWith("/sources.html") ||
+    path.endsWith("/site.css") ||
+    path.endsWith("/home.css") ||
+    path.endsWith("/site.js") ||
+    path.endsWith("/codex-polish.css") ||
     path.endsWith("/manifest.json") ||
     path.includes("/icons/") ||
+    path.includes("/img/") ||
     path === "/" ||
     path.endsWith("/betweentwothrones")
   );

@@ -1,0 +1,38 @@
+body{background:#07060a;padding-top:var(--nav-h)}
+.header{
+  position:relative;
+  top:auto;
+  background:rgba(7,6,10,.96);
+  border-bottom-color:rgba(224,197,122,.4);
+}
+.source-key a{color:var(--gold-light)}
+.nav{position:relative;top:auto}
+.h-title,.h-back,.tab.active{color:#e4c56e}
+.h-sub,.era-date-h,.card-role,.legend-label{color:#dccbb0}
+.card-epithet,.empty-state,.m-label,.m-sh,.m-tag,.filter-label,.rule,.lamb-above,.lamb-epithet{font-size:13px;letter-spacing:.1em;color:#dccbb0}
+.filter-btn,.filter-clear,.lamb-btn,.card-badge,.card-book{font-size:13px}
+.m-body,.m-quote,.card-name,.conn-name{font-size:16px}
+.conn-rel{font-size:16px}
+.narrator-portraits{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:1100px;margin:0 auto;padding:18px 28px 0;
+}
+.narrator-portraits figure{
+  margin:0;border:1px solid rgba(224,197,122,.4);border-radius:4px;overflow:hidden;background:#12100c;
+}
+.narrator-portraits figure.fallen{border-color:rgba(196,176,232,.45)}
+.narrator-portraits img{display:block;width:100%;height:220px;object-fit:cover;object-position:center 16%}
+.narrator-portraits figcaption{
+  padding:10px 12px;font-family:Cinzel,serif;font-size:13px;letter-spacing:.14em;color:#f6e2a8;text-align:center;
+}
+.narrator-portraits figure.fallen figcaption{color:#c4b0e8}
+.codex-site-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 16px 8px}
+.codex-site-links a{
+  min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;
+  border:1px solid rgba(224,197,122,.45);color:#f4ead8;text-decoration:none;
+  font-family:Cinzel,serif;font-size:12px;letter-spacing:.1em;
+}
+@media(max-width:740px){
+  .narrator-portraits{grid-template-columns:1fr 1fr;padding:14px 14px 0}
+  .narrator-portraits img{height:160px}
+}

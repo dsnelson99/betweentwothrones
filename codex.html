@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>The Eternal Records — Codex · Between Two Thrones</title>
 <meta name="description" content="The Eternal Records: an interactive Codex for the Between Two Thrones series. Explore the characters, eras, lore and relation web of Books I and II, with sources marked Scripture, Tradition or Speculation.">
 <link rel="canonical" href="https://betweentwothrones.com/codex.html">
-<meta name="theme-color" content="#0d0b08">
+<meta name="theme-color" content="#07060a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Between Two Thrones">
 <meta property="og:title" content="The Eternal Records — Codex · Between Two Thrones">
 <meta property="og:description" content="The Eternal Records: an interactive Codex for the Between Two Thrones series. Explore the characters, eras, lore and relation web of Books I and II, with sources marked Scripture, Tradition or Speculation.">
 <meta property="og:url" content="https://betweentwothrones.com/codex.html">
 <meta property="og:image" content="https://betweentwothrones.com/og-share.jpg">
-<meta property="og:image:alt" content="Between Two Thrones, Book One: Before the Ground Was Cursed">
+<meta property="og:image:alt" content="Zeruel and Samyaza, the two angel brothers of Between Two Thrones.">
+<meta name="twitter:image:alt" content="Zeruel and Samyaza, the two angel brothers of Between Two Thrones.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,11 +20,36 @@
 <meta name="twitter:description" content="The Eternal Records: an interactive Codex for the Between Two Thrones series. Explore the characters, eras, lore and relation web of Books I and II, with sources marked Scripture, Tradition or Speculation.">
 <meta name="twitter:image" content="https://betweentwothrones.com/og-share.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230d0b08'/><path d='M6 24L9 12L14 18L16 8L18 18L23 12L26 24H6Z' fill='%23c9a84c'/><rect x='6' y='24' width='20' height='3' rx='1' fill='%23c9a84c' opacity='.6'/></svg>">
+<link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="codex-style-1.css">
 <link rel="stylesheet" href="codex-style-2.css">
 <link rel="stylesheet" href="codex-style-3.css">
+<link rel="stylesheet" href="codex-polish.css">
 </head><body>
 <a class="skip" href="#codex-main">Skip to the codex</a>
+<nav id="nav" class="solid">
+  <a href="/" class="nav-logo">BETWEEN TWO THRONES</a>
+  <ul class="nav-links">
+    <li><a href="/#books">THE BOOKS</a></li>
+    <li><a href="journey.html">THE JOURNEY</a></li>
+    <li><a href="codex.html" aria-current="page">THE CODEX</a></li>
+    <!-- Library page coming: insert after Codex -->
+    <li><a href="sources.html">SOURCES</a></li>
+    <li><a href="/#music">THE MUSIC</a></li>
+    <li><a href="/#community">JOIN</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-drawer" id="nav-drawer" hidden>
+  <a href="/">THE WORLD</a>
+  <a href="/#books">THE BOOKS</a>
+  <a href="journey.html">THE JOURNEY</a>
+  <a href="codex.html" aria-current="page">THE CODEX</a>
+  <!-- Library page coming: insert after Codex -->
+  <a href="sources.html">SOURCES</a>
+  <a href="/#music">THE MUSIC</a>
+  <a href="/#community">JOIN</a>
+</div>
 
 <div class="header">
   <div class="crown-box">
@@ -85,7 +111,27 @@
     <p class="web-help">On a phone the legend is closed until you open it, and the web fills the screen. Tap a name, or use the buttons below.</p>
   </div>
 </div>
-<div id="v-records" class="view" role="tabpanel" aria-labelledby="tab-records" hidden><div class="main" id="records-main"></div></div>
+<div id="v-records" class="view" role="tabpanel" aria-labelledby="tab-records" hidden>
+  <div class="narrator-portraits">
+    <figure>
+      <picture>
+        <source srcset="img/zeruel-sm.avif" type="image/avif">
+        <source srcset="img/zeruel-sm.webp" type="image/webp">
+        <img src="img/zeruel.jpg" alt="Zeruel, a dark-haired angel with gold-white wings." width="420" height="560" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>ZERUEL</figcaption>
+    </figure>
+    <figure class="fallen">
+      <picture>
+        <source srcset="img/samyaza-sm.avif" type="image/avif">
+        <source srcset="img/samyaza-sm.webp" type="image/webp">
+        <img src="img/samyaza.jpg" alt="Samyaza, a fair-haired angel with dark wings." width="420" height="560" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>SAMYAZA</figcaption>
+    </figure>
+  </div>
+  <div class="main" id="records-main"></div>
+</div>
 <div id="v-chronicle" class="view" role="tabpanel" aria-labelledby="tab-chronicle" hidden>
   <div class="main">
     <div class="rule">THE CHRONICLE — THE AGES OF WITNESS</div>
@@ -108,6 +154,8 @@
 <script src="codex-cast-3.js"></script>
 <script src="codex-cast-4.js"></script>
 <script src="codex-cast-5.js"></script>
+<script src="site.js"></script>
+<script src="pwa.js"></script>
 <script src="codex-app-1.js"></script>
 <script src="codex-app-2.js"></script>
 <script src="codex-app-3.js"></script>
